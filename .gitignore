@@ -1,0 +1,14 @@
+# Thu muc ung dung & source goc cua storytold/anicraft (se tu tai ve bang CaiDat_va_Mo.bat / CapNhat_AniCraft.bat)
+app/
+repo/
+
+# File tam & export thu nghiem
+__pycache__/
+*.pyc
+*.o
+export_out.mp4
+export_out.gif
+frame_out.png
+tool_shortcuts.json
+*.bak
+*.log
