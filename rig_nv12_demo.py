@@ -1,17 +1,16 @@
-"""Build and animate rigged Nhân Vật Đời Sống 12 natively in AniCraft.
+"""Build and animate a rigged character natively in AniCraft from an input .fla file.
 
 Creates:
-- D:\\AniCraft\\NhanVatDoiSong12_Rigged.anicraft
+- ./NhanVatDoiSong12_Rigged.anicraft
     * Clean isolated vector character with full 14-part armature rig (bone.add + bone.set_limits)
     * 5-frame native vector expression Graphic symbol (BieuCam) inside NV_Dau:
         0 = Binh tinh (Calm)
         1 = Cuoi noi (Happy Talking)
-        2 = Nghiem tuc (Focused / Serious)
-        3 = Hoang hot (Shocked)
+        2 = Nghiem tuc (Focused / Combat)
+        3 = Hoang hot (Shocked / High Jump)
         4 = Nhay mat cuoi (Happy Blink / Smile)
-    * 60-frame (2.0s @ 30fps) animation:
-        - Frames 1..30: Smooth walk cycle across stage + opposite arm swing + hip bob + blink
-        - Frames 31..60: Stop in stance + expressive hand/forearm gestures + head nods + switching facial expressions
+    * Multi-action showcase animation:
+        - Walk -> Run -> Jump -> Punch & High Kick Combo -> Happy Talk Finale
 """
 import json
 import subprocess
@@ -21,15 +20,12 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 CLI = BASE_DIR / "app" / "anicraft-cli.exe"
-FLA_SRC = (
-    Path(sys.argv[1])
-    if len(sys.argv) > 1
-    else (
-        BASE_DIR / "Nhân Vật Đời Sống 12.fla"
-        if (BASE_DIR / "Nhân Vật Đời Sống 12.fla").exists()
-        else Path.home() / "Downloads" / "Nhân Vật Đời Sống 12.fla"
-    )
-)
+if len(sys.argv) > 1:
+    FLA_SRC = Path(sys.argv[1])
+elif (BASE_DIR / "Nhân Vật Đời Sống 12.fla").exists():
+    FLA_SRC = BASE_DIR / "Nhân Vật Đời Sống 12.fla"
+else:
+    FLA_SRC = Path.home() / "Downloads" / "Nhân Vật Đời Sống 12.fla"
 OUT_ANICRAFT = BASE_DIR / "NhanVatDoiSong12_Rigged.anicraft"
 OUT_MP4 = BASE_DIR / "NhanVatDoiSong12_WalkTalk.mp4"
 OUT_GIF = BASE_DIR / "NhanVatDoiSong12_WalkTalk.gif"
@@ -197,19 +193,29 @@ def _expr_art(expr_idx: int) -> list[dict]:
 
 
 def build_rigged_character() -> None:
-    print("1. Isolating Character #2 from FLA ->", OUT_ANICRAFT)
+    if not CLI.exists():
+        print(f"[LOI] Khong thay {CLI}. Hay chay CaiDat_va_Mo.bat de tai AniCraft truoc!")
+        sys.exit(1)
+    if not FLA_SRC.exists():
+        print(f"[LOI] Khong tim thay file nguon .fla: {FLA_SRC}")
+        print("Cach dung: python rig_nv12_demo.py <duong_dan_toi_file.fla>")
+        sys.exit(1)
+
+    print("1. Isolating character from FLA ->", OUT_ANICRAFT)
     r1 = _run_cli(
         FLA_SRC,
         [
+            {"cmd": "scene.rename", "params": {"name": "Scene 1"}},
             {"cmd": "element.select", "params": {"ids": ORDERED_IDS}},
             {"cmd": "edit.copy", "params": {}},
             {"cmd": "layer.new", "params": {"name": "NV12_Art"}},
             {"cmd": "edit.paste_in_place", "params": {}},
             {"cmd": "layer.delete", "params": {"layer": 973}},
+            {"cmd": "library.delete_unused", "params": {}},
         ],
         save_to=OUT_ANICRAFT,
     )
-    pasted = r1[3]["pasted"]
+    pasted = r1[4]["pasted"]
     pmap = {name: new_id for (name, _), new_id in zip(PARTS, pasted)}
 
     print("2. Converting limbs, torso, and Head+Ear+Hair into Graphic Symbols...")
@@ -353,13 +359,12 @@ def build_rigged_character() -> None:
     arm_obj["keyframes"][0]["elements"] = [els_by_id[eid] for eid in clean_order]
     OUT_ANICRAFT.write_text(json.dumps(doc_json), encoding="utf-8")
 
-    print("5. Animating 60-frame walk + expressive talking cycle...")
-    # Extend timeline cleanly to 60 frames & place character slightly right to walk left to center
+    print("5. Animating 120-frame Walk -> Run -> Jump -> Fight -> Talk showcase...")
+    # Extend timeline cleanly to 120 frames; start on right (+340px) so character moves cleanly across stage
     anim_cmds: list[dict] = [
-        {"cmd": "timeline.insert_frame", "params": {"all_layers": True, "count": 59, "advance": False}},
+        {"cmd": "timeline.insert_frame", "params": {"all_layers": True, "count": 119, "advance": False}},
         {"cmd": "timeline.goto", "params": {"frame": 0}},
-        # Start slightly right (+180px) so character walks left into center stage (520 + 180 -> 520 - 40)
-        {"cmd": "bone.pose", "params": {"layer": arm_layer, "frame": 0, "dx": 180.0, "dy": 0.0}},
+        {"cmd": "bone.pose", "params": {"layer": arm_layer, "frame": 0, "dx": 340.0, "dy": 0.0}},
     ]
 
     expr_per_kf: dict[int, int] = {}
@@ -374,56 +379,92 @@ def build_rigged_character() -> None:
             expr_per_kf[frame] = expr
         anim_cmds.append({"cmd": "timeline.set_easing", "params": {"layer": arm_layer, "frame": frame, "easing": easing}})
 
-    # Frame 0: Stride A (Left leg forward, Right leg back, opposite arm swing) + Calm face
+    # --- 1. WALK (0..28) ---
     add_pose(0, {
         b_head: -2, b_lthigh: 24, b_lshin: -12, b_lshoe: 10, b_rthigh: -20, b_rshin: -26, b_rshoe: -8,
         b_luarm: -20, b_lfarm: 12, b_lhand: 0, b_ruarm: 22, b_rfarm: 20, b_rhand: 5,
     }, expr=0)
-
-    # Frame 7: Passing A (hip rises -7px, Right knee lifts forward)
     add_pose(7, {
         b_head: 2, b_lthigh: 2, b_lshin: -6, b_lshoe: 2, b_rthigh: 12, b_rshin: -40, b_rshoe: 12,
         b_luarm: 0, b_lfarm: 10, b_lhand: 0, b_ruarm: 0, b_rfarm: 14, b_rhand: 0,
-    }, dx=-55, dy=-7, expr=0)
-
-    # Frame 14: Stride B (Right leg forward, Left leg back + Blink frame!)
+    }, dx=-45, dy=-6, expr=0)
     add_pose(14, {
         b_head: -2, b_lthigh: -22, b_lshin: -28, b_lshoe: -10, b_rthigh: 26, b_rshin: -12, b_rshoe: 10,
         b_luarm: 22, b_lfarm: 22, b_lhand: 5, b_ruarm: -20, b_rfarm: 12, b_rhand: 0,
-    }, dx=-55, dy=7, expr=4)
-
-    # Frame 21: Passing B (hip rises -7px, Left knee lifts forward + Calm again)
+    }, dx=-45, dy=6, expr=4)
     add_pose(21, {
         b_head: 2, b_lthigh: 14, b_lshin: -40, b_lshoe: 12, b_rthigh: 2, b_rshin: -6, b_rshoe: 2,
         b_luarm: 2, b_lfarm: 12, b_lhand: 0, b_ruarm: 2, b_rfarm: 14, b_rhand: 0,
-    }, dx=-55, dy=-7, expr=0)
+    }, dx=-45, dy=-6, expr=0)
 
-    # Frame 29: Settle into balanced standing stance on center stage + Happy Talking!
-    add_pose(29, {
-        b_head: 0, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
-        b_luarm: 4, b_lfarm: 18, b_lhand: -4, b_ruarm: 16, b_rfarm: 68, b_rhand: 15,
-    }, dx=-55, dy=7, expr=1, easing="CubicOut")
-
-    # Frame 38: Explaining gesture (Left arm reaches forward-out like original Pose #3 + Serious Speaking!)
+    # --- 2. RUN (28..48) ---
+    add_pose(28, {
+        b_head: -4, b_lthigh: 34, b_lshin: -14, b_lshoe: 12, b_rthigh: -30, b_rshin: -42, b_rshoe: -12,
+        b_luarm: -34, b_lfarm: 28, b_lhand: 5, b_ruarm: 38, b_rfarm: 56, b_rhand: 10,
+    }, dx=-55, dy=6, expr=2)
+    add_pose(33, {
+        b_head: 2, b_lthigh: 4, b_lshin: -8, b_lshoe: 2, b_rthigh: 18, b_rshin: -56, b_rshoe: 14,
+        b_luarm: 0, b_lfarm: 20, b_lhand: 0, b_ruarm: 0, b_rfarm: 40, b_rhand: 0,
+    }, dx=-60, dy=-11, expr=2)
     add_pose(38, {
-        b_head: -7, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
-        b_luarm: 42, b_lfarm: 48, b_lhand: 15, b_ruarm: 10, b_rfarm: 46, b_rhand: 10,
-    }, dy=-2, expr=2)
+        b_head: -4, b_lthigh: -30, b_lshin: -42, b_lshoe: -12, b_rthigh: 34, b_rshin: -14, b_rshoe: 12,
+        b_luarm: 38, b_lfarm: 34, b_lhand: 10, b_ruarm: -34, b_rfarm: 44, b_rhand: 5,
+    }, dx=-60, dy=11, expr=2)
+    add_pose(43, {
+        b_head: 2, b_lthigh: 18, b_lshin: -56, b_lshoe: 14, b_rthigh: 4, b_rshin: -8, b_rshoe: 2,
+        b_luarm: 2, b_lfarm: 22, b_lhand: 0, b_ruarm: 2, b_rfarm: 38, b_rhand: 0,
+    }, dx=-60, dy=-11, expr=2)
 
-    # Frame 46: Shocked reaction! Both forearms raise up, head tilts back
-    add_pose(46, {
-        b_head: 9, b_lthigh: 4, b_lshin: -4, b_lshoe: 0, b_rthigh: -4, b_rshin: -4, b_rshoe: 0,
-        b_luarm: 50, b_lfarm: 62, b_lhand: 20, b_ruarm: -18, b_rfarm: 78, b_rhand: 15,
-    }, dy=-3, expr=3)
+    # --- 3. JUMP (48..70, dy sum returns cleanly to 0) ---
+    add_pose(48, {
+        b_head: -8, b_lthigh: 28, b_lshin: -52, b_lshoe: 16, b_rthigh: 22, b_rshin: -46, b_rshoe: 14,
+        b_luarm: -18, b_lfarm: 24, b_lhand: 0, b_ruarm: -14, b_rfarm: 26, b_rhand: 0,
+    }, dx=-30, dy=26, expr=2, easing="CubicInOut")
+    add_pose(53, {
+        b_head: 10, b_lthigh: 46, b_lshin: -68, b_lshoe: 14, b_rthigh: 28, b_rshin: -62, b_rshoe: 10,
+        b_luarm: 56, b_lfarm: 20, b_lhand: 10, b_ruarm: 48, b_rfarm: 32, b_rhand: 10,
+    }, dx=-35, dy=-120, expr=3, easing="CubicOut")
+    add_pose(58, {
+        b_head: 4, b_lthigh: 38, b_lshin: -64, b_lshoe: 8, b_rthigh: 32, b_rshin: -58, b_rshoe: 6,
+        b_luarm: 40, b_lfarm: 26, b_lhand: 5, b_ruarm: 34, b_rfarm: 30, b_rhand: 5,
+    }, dx=-25, dy=-22, expr=3)
+    add_pose(64, {
+        b_head: -6, b_lthigh: 24, b_lshin: -46, b_lshoe: 14, b_rthigh: 14, b_rshin: -40, b_rshoe: 12,
+        b_luarm: -10, b_lfarm: 22, b_lhand: 0, b_ruarm: -8, b_rfarm: 24, b_rhand: 0,
+    }, dx=-20, dy=134, expr=2, easing="CubicIn")
+    add_pose(70, {
+        b_head: -5, b_lthigh: 20, b_lshin: -24, b_lshoe: 8, b_rthigh: -18, b_rshin: -22, b_rshoe: -6,
+        b_luarm: 36, b_lfarm: 32, b_lhand: 12, b_ruarm: 20, b_rfarm: 74, b_rhand: 15,
+    }, dy=-7, expr=2, easing="CubicOut")
 
-    # Frame 54: Warm Happy Laugh ^ ^!
-    add_pose(54, {
-        b_head: -5, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
+    # --- 4. FIGHT: LEAD PUNCH -> CROSS PUNCH -> HIGH KICK -> GUARD (75..98) ---
+    add_pose(75, {
+        b_head: -8, b_lthigh: 26, b_lshin: -20, b_lshoe: 6, b_rthigh: -24, b_rshin: -14, b_rshoe: -8,
+        b_luarm: 58, b_lfarm: 10, b_lhand: 22, b_ruarm: -10, b_rfarm: 72, b_rhand: 10,
+    }, dx=-26, dy=-4, expr=2, easing="CubicOut")
+    add_pose(81, {
+        b_head: -4, b_lthigh: 14, b_lshin: -16, b_lshoe: 4, b_rthigh: -14, b_rshin: -22, b_rshoe: -6,
+        b_luarm: -12, b_lfarm: 24, b_lhand: 0, b_ruarm: 68, b_rfarm: 14, b_rhand: 22,
+    }, dx=-22, dy=2, expr=2, easing="CubicOut")
+    add_pose(88, {
+        b_head: 8, b_lthigh: 50, b_lshin: 8, b_lshoe: 14, b_rthigh: -14, b_rshin: -12, b_rshoe: 0,
+        b_luarm: 38, b_lfarm: 28, b_lhand: 10, b_ruarm: -8, b_rfarm: 82, b_rhand: 12,
+    }, dx=-18, dy=-16, expr=2, easing="CubicOut")
+    add_pose(96, {
+        b_head: 0, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
+        b_luarm: 8, b_lfarm: 18, b_lhand: -4, b_ruarm: 16, b_rfarm: 68, b_rhand: 15,
+    }, dy=18, expr=1, easing="CubicOut")
+
+    # --- 5. HAPPY TALK & SMILE FINALE (104..119) ---
+    add_pose(104, {
+        b_head: -6, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
+        b_luarm: 42, b_lfarm: 35, b_lhand: 15, b_ruarm: 10, b_rfarm: 46, b_rhand: 10,
+    }, dy=-2, expr=1)
+    add_pose(112, {
+        b_head: -4, b_lthigh: 2, b_lshin: -2, b_lshoe: 0, b_rthigh: -2, b_rshin: -2, b_rshoe: 0,
         b_luarm: 16, b_lfarm: 28, b_lhand: 5, b_ruarm: 12, b_rfarm: 56, b_rhand: 12,
-    }, dy=5, expr=4)
-
-    # Frame 59: Happy settled finale
-    add_pose(59, {
+    }, dy=2, expr=4)
+    add_pose(119, {
         b_head: 0, b_lthigh: 0, b_lshin: 0, b_lshoe: 0, b_rthigh: 0, b_rshin: 0, b_rshoe: 0,
         b_luarm: 2, b_lfarm: 12, b_lhand: 0, b_ruarm: 12, b_rfarm: 42, b_rhand: 8,
     }, expr=1)
@@ -432,6 +473,7 @@ def build_rigged_character() -> None:
 
     # Apply SingleFrame expression switches cleanly to NV_Dau on each BoXuong_NV12 keyframe
     doc_final = json.loads(OUT_ANICRAFT.read_text(encoding="utf-8"))
+    doc_final["document"].setdefault("library_tree", {})["folders"] = []
     tl_layers = doc_final["document"]["scenes"][0]["timeline"]["layers"]
     arm_obj = next(l for l in tl_layers if l["id"] == arm_layer)
     for kf in arm_obj["keyframes"]:

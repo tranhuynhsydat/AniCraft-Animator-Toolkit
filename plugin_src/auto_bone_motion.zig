@@ -7,14 +7,14 @@ const std = @import("std");
 const MANIFEST: []const u8 =
     \\{
     \\  "id": "vn.toolphim.autobonemotion",
-    \\  "name": "Auto Walk / Run / Talk (Bones)",
-    \\  "version": "1.0.0",
+    \\  "name": "AniCraft-Animator-Toolkit",
+    \\  "version": "1.1.0",
     \\  "kind": "command",
     \\  "author": "TOOL_LM_PHIM",
-    \\  "description": "Tu dong tao keyframe Di bo / Chay / Dung noi chuyen tren bo xuong.",
+    \\  "description": "Tu dong tao keyframe Di bo / Chay / Nhay / Danh dam / Dung noi tren bo xuong.",
     \\  "selection": "optional",
     \\  "params": {
-    \\    "mode":   {"type": "choice", "options": ["walk", "run", "talk", "reset"], "default": "walk", "label": "Kieu"},
+    \\    "mode":   {"type": "choice", "options": ["walk", "run", "jump", "fight", "talk", "reset"], "default": "walk", "label": "Kieu"},
     \\    "cycles": {"type": "int",  "min": 1, "max": 8,   "default": 2,  "label": "So nhip"},
     \\    "step":   {"type": "int",  "min": 3, "max": 20,  "default": 7,  "label": "Frame/nhip"},
     \\    "stride": {"type": "number", "min": 0, "max": 150, "default": 50, "label": "Buoc tien (px)"}
@@ -324,6 +324,176 @@ export fn ac_run(params_ptr: u32, params_len: u32) i32 {
         sendPoseAngle(b.arm_layer, f, b.r_farm, 28.0 * fs);
         sendEase(b.arm_layer, f, "CubicOut");
         logMsg("Da tao xong hoat hoa Dung noi chuyen tren bo xuong!");
+        return 0;
+    }
+
+    if (std.mem.eql(u8, mode, "jump")) {
+        const need_end = cur_frame + 22;
+        if (need_end >= total_frames) {
+            var ibuf: [128]u8 = undefined;
+            const ip = std.fmt.bufPrint(&ibuf, "{{\"all_layers\":true,\"count\":{d},\"advance\":false}}", .{need_end - total_frames + 1}) catch "";
+            _ = runCmd("timeline.insert_frame", ip);
+        }
+        var f = cur_frame;
+        sendPoseMove(b.arm_layer, f, 0.0, 16.0);
+        sendPoseAngle(b.arm_layer, f, b.head, -8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 28.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -52.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 16.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, 22.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -46.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, -18.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 24.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, -14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 26.0 * fs);
+        sendEase(b.arm_layer, f, "CubicInOut");
+
+        f += 5;
+        sendPoseMove(b.arm_layer, f, ts * stride * 0.45, -112.0);
+        sendPoseAngle(b.arm_layer, f, b.head, 10.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 46.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -68.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, 28.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -62.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 10.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 56.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 20.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 48.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 32.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+
+        f += 5;
+        sendPoseMove(b.arm_layer, f, ts * stride * 0.35, -22.0);
+        sendPoseAngle(b.arm_layer, f, b.head, 4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 38.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -64.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, 32.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -58.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 6.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 40.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 26.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 34.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 30.0 * fs);
+        sendEase(b.arm_layer, f, "SineInOut");
+
+        f += 6;
+        sendPoseMove(b.arm_layer, f, ts * stride * 0.25, 126.0);
+        sendPoseAngle(b.arm_layer, f, b.head, -6.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 24.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -46.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -40.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 12.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, -10.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 22.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, -8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 24.0 * fs);
+        sendEase(b.arm_layer, f, "CubicIn");
+
+        f += 6;
+        sendPoseMove(b.arm_layer, f, 0.0, -8.0);
+        sendPoseAngle(b.arm_layer, f, b.head, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 2.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -2.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -2.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -2.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 20.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+        logMsg("Da tao xong hoat hoa Nhay bat tren bo xuong!");
+        return 0;
+    }
+
+    if (std.mem.eql(u8, mode, "fight")) {
+        const need_end = cur_frame + 25;
+        if (need_end >= total_frames) {
+            var ibuf: [128]u8 = undefined;
+            const ip = std.fmt.bufPrint(&ibuf, "{{\"all_layers\":true,\"count\":{d},\"advance\":false}}", .{need_end - total_frames + 1}) catch "";
+            _ = runCmd("timeline.insert_frame", ip);
+        }
+        var f = cur_frame;
+        sendPoseMove(b.arm_layer, f, 0.0, 6.0);
+        sendPoseAngle(b.arm_layer, f, b.head, -5.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 20.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -24.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -18.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -22.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, -6.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 36.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 32.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 20.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 74.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+
+        f += 5;
+        sendPoseMove(b.arm_layer, f, ts * stride, -4.0);
+        sendPoseAngle(b.arm_layer, f, b.head, -8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 26.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -20.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 6.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -24.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, -8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 58.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 10.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, -10.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 72.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+
+        f += 5;
+        sendPoseMove(b.arm_layer, f, ts * stride * 0.85, 2.0);
+        sendPoseAngle(b.arm_layer, f, b.head, -4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -16.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -22.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, -6.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, -12.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 24.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 68.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 14.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+
+        f += 6;
+        sendPoseMove(b.arm_layer, f, ts * stride * 0.75, -16.0);
+        sendPoseAngle(b.arm_layer, f, b.head, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 50.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -14.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -12.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 38.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 28.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, -8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 82.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+
+        f += 9;
+        sendPoseMove(b.arm_layer, f, 0.0, 12.0);
+        sendPoseAngle(b.arm_layer, f, b.head, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.l_thigh, 4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shin, -4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_shoe, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.r_thigh, -4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shin, -4.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_shoe, 0.0);
+        sendPoseAngle(b.arm_layer, f, b.l_uarm, 8.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.l_farm, 18.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_uarm, 12.0 * fs);
+        sendPoseAngle(b.arm_layer, f, b.r_farm, 32.0 * fs);
+        sendEase(b.arm_layer, f, "CubicOut");
+        logMsg("Da tao xong combo Danh dam tren bo xuong!");
         return 0;
     }
 

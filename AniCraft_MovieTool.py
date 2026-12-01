@@ -63,13 +63,182 @@ BG_HEADER = "#2a2a2a"
 BG_BTN = "#383838"
 BG_BTN_HOVER = "#474747"
 BG_BTN_PRESS = "#262626"
-BORDER_BTN = "#585858"
+BORDER_BTN = "#646464"
 BORDER_TAB_SEP = "#565656"
-TEXT_MAIN = "#cccccc"
-TEXT_DIM = "#9a9a9a"
+TEXT_MAIN = "#e2e8f0"
+TEXT_DIM = "#a8b3c2"
 TEXT_ACTIVE = "#161616"
 TAB_ACTIVE_BG = "#e2e2e2"
-CYAN_NAV = "#2be0ec"
+CYAN_NAV = "#38bdf8"
+
+BUTTON_TIPS: dict[str, str] = {
+    # Tab Tiện ích
+    "Cắt xuyên": "Đục thủng/cắt xuyên nét vùng chọn (modify.punch)",
+    "Dán tại chỗ": "Dán đối tượng đúng tọa độ cũ (Paste in Place)",
+    "Lật ngang": "Lật đối xứng trái-phải",
+    "Lật dọc": "Lật đối xứng trên-dưới",
+    "Copy ĐT": "Sao chép đối tượng đang chọn",
+    "Nhân đôi+nén": "Nhân đôi lệch 20px rồi gom Group",
+    "Căn dọc": "Căn giữa theo chiều dọc",
+    "Về tâm": "Đưa đối tượng vào đúng chính giữa sân khấu",
+    "Hoán đổi": "Xoay 90° theo chiều kim đồng hồ",
+    "Bằng cao": "Chỉnh chiều cao các đối tượng bằng nhau",
+    "Chỉnh âm": "Biến âm lượng thành nhịp co giãn scale_y",
+    "Copy full": "Copy đối tượng trên nhiều frame liên tiếp (0..10)",
+    "Dán magne": "Dán tự do tại vị trí con trỏ",
+    "Lặp<>Khung": "Tạo Classic Tween mượt (CubicInOut)",
+    # Tab Nhân vật
+    "Xuất hiện": "Hiện dần từ mờ (0% -> 100%) trong 10 frame",
+    "Biến mất": "Mờ dần tới biến mất (100% -> 0%) trong 10 frame",
+    "Sốc-lớp": "Tạo hiệu ứng giật/sốc rung mạnh ngang dọc",
+    "Sốc-symbol": "Tạo hiệu ứng lắc xoay symbol",
+    "Bật nảy": "Ép bẹp rồi bật nảy đàn hồi (Squash & Stretch)",
+    "Tốc biến": "Nháy mờ rồi dịch chuyển chớp nhoáng sang 220px",
+    "Lao tới": "Chạy lao nhanh tới trước (140px, QuintOut)",
+    "Tàn ảnh": "Tạo thêm 2 bóng mờ chạy đuổi theo sau",
+    "Hồn lìa xác": "Tách 1 bản mờ 45% bay lên trên",
+    "Biến hình": "Tạo Shape Tween biến hình",
+    "Bóng đen": "Biến thành bóng đen tuyền (hồi tưởng/bí ẩn)",
+    "Gỡ bóng đen": "Trả về màu sắc gốc ban đầu",
+    "Phím che": "Đặt layer hiện tại làm lớp mặt nạ (Mask)",
+    "Lướt nhanh": "Gắn tween trượt nhanh (CubicOut)",
+    "Hóa đá": "Chuyển xám trắng toàn bộ như tượng đá",
+    "Mờ dần": "Giảm độ rõ (Alpha) xuống 45%",
+    # Tab Đầu người
+    "Lắc đầu": "Xoay khớp cổ lắc nhẹ qua lại",
+    "Lắc đầu nhanh": "Lắc đầu qua lại 5 nhịp nhanh",
+    "Gật đầu": "Gật đầu đồng ý 2 nhịp (dùng xương Co_Dau nếu đã rig)",
+    "Vẩy đầu": "Hất đầu mạnh rồi hồi về",
+    "Ngẩng đầu": "Ngửa mặt lên trên",
+    "Cúi đầu": "Cúi mặt xuống dưới",
+    "Lắc đầu 2": "Lắc đầu nhẹ 1 nhịp",
+    "Lắc đầu 3": "Lắc đầu biên độ rộng (±18°)",
+    "Phím sốc": "Rung giật vùng đầu khi hoảng hốt",
+    "Tức giận": "Ám đỏ 35% lên khuôn mặt",
+    "Xoay đầu": "Xoay phải một bước",
+    "Xoay ngược": "Xoay trái một bước",
+    "Đầu đa năng": "Gom đầu/mắt/miệng thành Graphic Symbol để đổi biểu cảm",
+    "Ráp đầu v.n": "Cập nhật giải khớp IK bộ xương",
+    "Lắp đầu": "Gắn layer con theo layer cha",
+    "Tách đầu": "Tách liên kết cha-con giữa các layer",
+    # Tab Chiến đấu
+    "C.động cong": "Tạo Motion Tween cho đường bay cong",
+    "H.ứng bóng": "Thêm bóng đổ mềm cho nhân vật",
+    "Bố trận": "Chia đều khoảng cách hàng ngang",
+    "Phát sáng": "Thêm viền phát sáng Neon Glow",
+    "Nền lặp": "Kéo dài nền thêm 24 frame",
+    "M.rộng nền": "Phóng khít đối tượng vừa đúng kích thước màn hình",
+    "Phân thân": "Nhân bản thêm 2 bản đối xứng trái và phải",
+    "Vạn kiếm": "Nhân bản lệch chéo tạo đội hình kiếm/phi tiêu",
+    "Bay vòng": "Tạo chuyển động nhún bay tới từng nhịp",
+    "Lơ lửng": "Nhún nhẹ lên xuống tại chỗ như đang bay",
+    "Phím vỡ": "Rã đối tượng/symbol thành các mảnh (Break Apart)",
+    "Phím nổ": "Rung giật mạnh toàn khung hình",
+    "Bóng mờ": "Làm nhòe mềm (Soft Focus) tạo cảm giác tốc độ",
+    "Năng lượng": "Bật chế độ hòa trộn phát sáng Add (chồng sáng)",
+    "Mờ viền": "Làm mềm viền mảng màu (chỉ dùng cho Shape)",
+    "Lụa vật lý": "Bật lò xo vật lý cho xương tóc/váy/áo choàng bay",
+    # Tab Góc máy
+    "Xoay CAM": "Thêm Camera và nghiêng +8°",
+    "Rung CAM": "Tạo hiệu ứng rung lắc màn hình cho Camera",
+    "Xoay cam 2": "Nghiêng Camera -8°",
+    "Chong chóng": "Tạo chuyển động Camera xoay tròn 180°",
+    "Camera phụ": "Phóng to Camera lên 135%",
+    "Thu phóng": "Zoom Camera mượt vào 145% (CubicOut)",
+    "Chia MH": "Bật/tắt lưới chia màn hình hỗ trợ căn bố cục",
+    "Phím lấy nét": "Zoom cận nhẹ thêm 1.2x",
+    "Nền đen ĐT": "Đổi nền sân khấu sang màu tối (#12141c)",
+    "Nền trắng": "Trả nền sân khấu về màu trắng (#ffffff)",
+    "Độ sâu lớp": "Đặt độ sâu Camera (Z-depth = 120) tạo hiệu ứng 2.5D",
+    "Ch.cảnh": "Làm tối màn hình Camera để chuyển cảnh",
+    "Reset CAM": "Đưa Camera về vị trí mặc định",
+    "Gỡ bộ lọc": "Xóa toàn bộ filter khỏi đối tượng đang chọn",
+    # Tab Layer
+    "Copy KF": "Sao chép các frame đang chọn",
+    "Dán KF": "Dán frame vào vị trí con trỏ",
+    "Tách âm": "Phân tích khẩu hình từ file âm thanh trên timeline",
+    "Tự động nói": "Tự khớp hình miệng Graphic Symbol theo giọng nói",
+    "Đơn khung": "Giữ nguyên 1 frame biểu cảm (Single Frame)",
+    "Lặp mãi": "Cho Graphic Symbol chạy lặp vô tận (Loop)",
+    "Chạy 1 lần": "Cho Graphic Symbol chạy đúng 1 lượt rồi dừng (Play Once)",
+    "Về đầu": "Nhảy ngay về frame 1",
+    "Trong suốt": "Đặt độ trong suốt 50%",
+    "Mờ C.động": "Thêm làm mờ chuyển động",
+    "Độc thoại": "Bật/tắt chế độ chỉ hiện viền layer",
+    "Ẩn/Hiện lớp": "Ẩn hoặc hiện layer đang chọn",
+    "Phím bóng": "Tạo bóng đổ cứng",
+    "Gỡ bóng": "Xóa toàn bộ hiệu ứng lọc/bóng",
+    "Khóa lớp": "Khóa hoặc mở khóa layer chống sửa nhầm",
+    "Hòa Màu": "Đặt chế độ hòa trộn Multiply",
+    "Xếp sole": "Dịch chuyển các đoạn span lệch nhau 2 frame",
+    "Chốt cột KF": "Chèn Keyframe ngay tại con trỏ hiện tại",
+    # Tab Tối ưu
+    "Sắc nét": "Bật/tắt bắt dính điểm ảnh (Snap to Pixels)",
+    "Phím mượt": "Đặt easing mượt CubicInOut",
+    "Đều nét": "Đồng bộ độ dày nét vẽ về 2.2",
+    "Đổi màu": "Tăng độ sáng đối tượng +15%",
+    "Lụa bay": "Gắn lò xo vật lý rung lắc tự nhiên cho xương",
+    "Sóng trận": "Mở lưới biến dạng 4x4 (Envelope) để uốn hình",
+    "Nén ảnh": "Chuyển đối tượng vector sang ảnh bitmap",
+    "Ảnh sắc nét": "Ép bật Snap to Pixels",
+    "Bay mượt": "Giữ nguyên diện tích khi co giãn (Keep Area)",
+    "Đàn hồi": "Đặt easing nảy đàn hồi ElasticOut",
+    "Bit->Vector": "Chuyển ảnh bitmap thành hình vector",
+    "Vẽ viền": "Thêm bộ lọc viền ngoài (Outline)",
+    "Phân lớp ĐT": "Tách từng bộ phận đang chọn ra thành layer riêng",
+    "Nét->Mảng": "Chuyển nét vẽ thành khối mảng màu",
+    "Tách group": "Phá nhóm (Ungroup)",
+    "Nén h.ứng": "Gom các phần đang chọn thành 1 Group",
+    "Dọn Thư Viện": "Xóa mọi tài nguyên thừa không dùng trong Library",
+    "Đẩy lên đầu": "Đưa đối tượng lên lớp trên cùng",
+    # Tab Theo lô
+    "Đổi tên sll": "Đổi tên layer đang chọn",
+    "Copy sll": "Nhân bản nhanh lệch 30px",
+    "Thư mục...": "Tạo thư mục gom các layer đang chọn",
+    "Tạo layer": "Tạo thêm 1 layer mới",
+    "Thêm KF...": "Chèn Keyframe và tiến 1 frame",
+    "Thêm theo số": "Nhập số frame muốn chèn vào layer hiện tại",
+    "Bù N frame": "Chèn thêm N frame đồng bộ cho tất cả layer",
+    "Xóa N frame": "Xóa bớt N frame đồng bộ cho tất cả layer",
+    "Xóa KF...": "Xóa keyframe tại vị trí hiện tại",
+    "Clean": "Gỡ bỏ tween giữa các keyframe",
+    "Group->Symbol": "Chuyển thành Graphic Symbol mới",
+    "Copy ĐT...": "Copy đối tượng vào clipboard",
+    "Clip->Graphic": "Đổi loại Symbol sang Graphic (chỉnh được frame biểu cảm)",
+    "Đổi dài KF": "Nhập độ dài mới cho đoạn keyframe (span) đang chọn",
+    # Tab Hành động
+    "Đồng bộ tâm": "Xoay quanh tâm gốc (Registration point) của từng bộ phận",
+    "Đặt lại tâm": "Đưa tâm xoay về chính giữa đối tượng",
+    "Copy h.động": "Copy các keyframe hành động (frame 0..20)",
+    "Dán h.động": "Dán chồng các keyframe hành động đã copy",
+    "Đi bộ-ngắn": "Tự tạo 1 chu kỳ đi bộ trên bộ xương (hoặc nhún nếu chưa rig)",
+    "Đi bộ-dài": "Tự tạo 2 chu kỳ đi bộ liên tục trên bộ xương",
+    "Chạy-ngắn": "Tự tạo 1 chu kỳ chạy nhanh trên bộ xương",
+    "Chạy-dài": "Tự tạo 2 chu kỳ chạy dài trên bộ xương",
+    "Nhảy bật": "Tự tạo động tác lấy đà -> bật nhảy cao -> tiếp đất",
+    "Đánh đấm": "Tự tạo combo thủ thế -> đấm trái/phải -> đá cao",
+    "Đứng nói": "Tự tạo cử chỉ tay & gật đầu khi đứng nói chuyện",
+    "Dáng chuẩn": "Đưa toàn bộ góc xương về 0° (dáng đứng thẳng)",
+    # Tab Điều hướng
+    "Mở NV Rigged": "Mở nhanh file nhân vật mẫu đã gắn xương (120 frame)",
+    "Tạo mẫu tay": "Tạo nhanh file mẫu cánh tay gắn xương để tập rig",
+    "Gắn xương": "Tính toán giải khớp IK cho bộ xương đang chọn",
+    "Lồng tiếng": "Khớp khẩu hình miệng tự động theo audio",
+    "Mở Khớp IK": "Bật chuyển động lò xo vật lý cho toàn bộ xương",
+    "Khóa Góc ±45°": "Giới hạn góc xoay khớp đang chọn trong ±45°",
+    "Test Phim": "Chạy xem thử toàn bộ phim (Control > Test Movie)",
+    "Xuất MP4": "Xuất video MP4 ra file export_out.mp4",
+    "Xuất GIF": "Xuất ảnh động GIF ra file export_out.gif",
+    "Xuất PNG": "Xuất ảnh PNG frame hiện tại ra export_out.png",
+    "Lưu File": "Lưu đè file AniCraft đang mở",
+    "Hoàn Tác": "Hoàn tác (Undo) thao tác vừa thực hiện",
+    "Đổ Bóng Mềm": "Áp dụng bộ lọc Soft Shadow",
+    "Phát Sáng": "Áp dụng bộ lọc Neon Glow",
+    "Làm Mờ Nền": "Áp dụng bộ lọc Soft Focus",
+    "Đen Trắng": "Áp dụng bộ lọc Greyscale",
+    "Vẽ Viền Ngoài": "Áp dụng bộ lọc Outline",
+    "Xóa Bộ Lọc": "Gỡ toàn bộ bộ lọc đang có",
+}
 
 
 class AniCraftBridge:
@@ -194,106 +363,167 @@ class AniCraftBridge:
         return ok, detail
 
 
+def _attach_tooltip(widgets: list[tk.Widget], text: str) -> None:
+    """Show a compact Vietnamese tooltip after brief hover so icon/button meaning is always clear."""
+    if not text:
+        return
+    state: dict[str, object] = {"after_id": None, "win": None}
+
+    def show() -> None:
+        if state["win"] is not None:
+            return
+        anchor = widgets[0]
+        try:
+            ax = anchor.winfo_rootx()
+            ay = anchor.winfo_rooty()
+            ah = anchor.winfo_height()
+            sw = anchor.winfo_screenwidth()
+        except Exception:
+            return
+        tw = tk.Toplevel(anchor)
+        tw.wm_overrideredirect(True)
+        tw.wm_attributes("-topmost", True)
+        tw.configure(bg="#52525b")
+        lbl = tk.Label(
+            tw, text=text, bg="#18181b", fg="#ffffff",
+            font=("Segoe UI", 8), padx=8, pady=4,
+            relief="flat", justify="left", wraplength=260,
+        )
+        lbl.pack(padx=1, pady=1)
+        tw.update_idletasks()
+        tw_w = tw.winfo_reqwidth()
+        tw_h = tw.winfo_reqheight()
+        x = max(4, min(ax + 6, sw - tw_w - 6))
+        y = ay - tw_h - 6
+        if y < 4:
+            y = ay + ah + 6
+        tw.wm_geometry(f"+{x}+{y}")
+        state["win"] = tw
+
+    def on_enter(_e=None) -> None:
+        if state["after_id"] is None:
+            state["after_id"] = widgets[0].after(320, show)
+
+    def on_leave(_e=None) -> None:
+        if state["after_id"] is not None:
+            try:
+                widgets[0].after_cancel(state["after_id"])
+            except Exception:
+                pass
+            state["after_id"] = None
+        if state["win"] is not None:
+            try:
+                state["win"].destroy()
+            except Exception:
+                pass
+            state["win"] = None
+
+    for w in widgets:
+        w.bind("<Enter>", on_enter, add="+")
+        w.bind("<Leave>", on_leave, add="+")
+        w.bind("<Button-1>", on_leave, add="+")
+
+
 def _draw_btn_icon(cv: tk.Canvas, icon_kind: str, color: str = TEXT_MAIN) -> None:
-    """Draw clean crisp vector line icons matching TOOL_LM_PHIM v8.8++ buttons."""
+    """Draw crisp, high-contrast vector line icons for panel buttons."""
     cv.delete("all")
     c = color
     if icon_kind == "cut":
-        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(2, 2))
-        cv.create_line(6, 7, 14, 13, fill=c, width=1.4)
-        cv.create_line(14, 7, 6, 13, fill=c, width=1.4)
+        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(2, 2), width=1.6)
+        cv.create_line(6, 7, 14, 13, fill=c, width=1.8)
+        cv.create_line(14, 7, 6, 13, fill=c, width=1.8)
     elif icon_kind == "paste_place":
-        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(2, 2))
-        cv.create_rectangle(6, 6, 14, 14, outline=c, width=1.4)
+        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(2, 2), width=1.6)
+        cv.create_rectangle(6, 6, 14, 14, outline=c, width=1.8)
     elif icon_kind == "flip_h":
-        cv.create_line(10, 2, 10, 18, fill=c, width=1.4)
-        cv.create_rectangle(3, 5, 8, 15, outline=c)
-        cv.create_rectangle(12, 5, 17, 15, outline=c)
+        cv.create_line(10, 2, 10, 18, fill=c, width=1.8)
+        cv.create_rectangle(3, 5, 8, 15, outline=c, width=1.5)
+        cv.create_rectangle(12, 5, 17, 15, outline=c, width=1.5)
     elif icon_kind == "flip_v":
-        cv.create_line(2, 10, 18, 10, fill=c, width=1.4)
-        cv.create_rectangle(5, 3, 15, 8, outline=c)
-        cv.create_rectangle(5, 12, 15, 17, outline=c)
+        cv.create_line(2, 10, 18, 10, fill=c, width=1.8)
+        cv.create_rectangle(5, 3, 15, 8, outline=c, width=1.5)
+        cv.create_rectangle(5, 12, 15, 17, outline=c, width=1.5)
     elif icon_kind in ("copy_dt", "copy_kf"):
-        cv.create_rectangle(3, 4, 11, 14, outline=c, width=1.3)
-        cv.create_rectangle(8, 7, 16, 17, outline=c, width=1.3)
+        cv.create_rectangle(3, 4, 11, 14, outline=c, width=1.7)
+        cv.create_rectangle(8, 7, 16, 17, outline=c, width=1.7)
     elif icon_kind == "dup_group":
-        cv.create_rectangle(3, 4, 9, 15, outline=c, width=1.3)
-        cv.create_rectangle(11, 4, 17, 15, outline=c, dash=(2, 2))
+        cv.create_rectangle(3, 4, 9, 15, outline=c, width=1.7)
+        cv.create_rectangle(11, 4, 17, 15, outline=c, dash=(2, 2), width=1.6)
     elif icon_kind == "align_v":
-        cv.create_line(3, 15, 17, 15, fill=c, width=1.5)
-        cv.create_line(7, 4, 7, 13, fill=c, width=1.5, arrow="last")
-        cv.create_line(13, 4, 13, 13, fill=c, width=1.5, arrow="last")
+        cv.create_line(3, 15, 17, 15, fill=c, width=1.8)
+        cv.create_line(7, 4, 7, 13, fill=c, width=1.8, arrow="last")
+        cv.create_line(13, 4, 13, 13, fill=c, width=1.8, arrow="last")
     elif icon_kind == "center":
-        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(3, 2))
-        cv.create_oval(7, 7, 13, 13, outline=c, width=1.5)
+        cv.create_rectangle(3, 3, 17, 17, outline=c, dash=(3, 2), width=1.6)
+        cv.create_oval(7, 7, 13, 13, outline=c, width=1.8)
     elif icon_kind == "swap":
-        cv.create_line(4, 7, 16, 7, fill=c, width=1.5, arrow="last")
-        cv.create_line(16, 13, 4, 13, fill=c, width=1.5, arrow="last")
+        cv.create_line(4, 7, 16, 7, fill=c, width=1.8, arrow="last")
+        cv.create_line(16, 13, 4, 13, fill=c, width=1.8, arrow="last")
     elif icon_kind == "match_h":
-        cv.create_line(3, 4, 17, 4, fill=c, width=1.4)
-        cv.create_line(3, 16, 17, 16, fill=c, width=1.4)
-        cv.create_line(10, 5, 10, 15, fill=c, width=1.4, arrow="both")
+        cv.create_line(3, 4, 17, 4, fill=c, width=1.7)
+        cv.create_line(3, 16, 17, 16, fill=c, width=1.7)
+        cv.create_line(10, 5, 10, 15, fill=c, width=1.7, arrow="both")
     elif icon_kind == "sound":
-        cv.create_polygon(4, 8, 8, 8, 12, 4, 12, 16, 8, 12, 4, 12, outline=c, fill="")
-        cv.create_arc(12, 6, 17, 14, start=-55, extent=110, style="arc", outline=c, width=1.4)
+        cv.create_polygon(4, 8, 8, 8, 12, 4, 12, 16, 8, 12, 4, 12, outline=c, fill="", width=1.6)
+        cv.create_arc(12, 6, 17, 14, start=-55, extent=110, style="arc", outline=c, width=1.7)
     elif icon_kind == "char":
-        cv.create_oval(7, 3, 13, 9, outline=c, width=1.4)
-        cv.create_arc(4, 10, 16, 19, start=0, extent=180, style="arc", outline=c, width=1.4)
+        cv.create_oval(7, 3, 13, 9, outline=c, width=1.7)
+        cv.create_arc(4, 10, 16, 19, start=0, extent=180, style="arc", outline=c, width=1.7)
     elif icon_kind == "head":
-        cv.create_oval(4, 5, 16, 16, outline=c, width=1.4)
-        cv.create_oval(3, 4, 7, 8, outline=c, width=1.2)
-        cv.create_oval(13, 4, 17, 8, outline=c, width=1.2)
+        cv.create_oval(4, 5, 16, 16, outline=c, width=1.7)
+        cv.create_oval(3, 4, 7, 8, outline=c, width=1.5)
+        cv.create_oval(13, 4, 17, 8, outline=c, width=1.5)
     elif icon_kind == "cam":
-        cv.create_rectangle(3, 6, 13, 14, outline=c, width=1.4)
-        cv.create_polygon(13, 9, 17, 6, 17, 14, 13, 11, outline=c, fill="")
+        cv.create_rectangle(3, 6, 13, 14, outline=c, width=1.7)
+        cv.create_polygon(13, 9, 17, 6, 17, 14, 13, 11, outline=c, fill="", width=1.6)
     elif icon_kind == "fx":
-        cv.create_oval(4, 4, 16, 16, outline=c, dash=(2, 2), width=1.4)
-        cv.create_oval(7, 7, 13, 13, outline=c, width=1.4)
+        cv.create_oval(4, 4, 16, 16, outline=c, dash=(2, 2), width=1.7)
+        cv.create_oval(7, 7, 13, 13, outline=c, width=1.7)
     elif icon_kind == "walk":
-        cv.create_oval(9, 2, 13, 6, outline=c, width=1.3)
-        cv.create_line(11, 6, 9, 12, 6, 18, fill=c, width=1.4)
-        cv.create_line(9, 12, 14, 17, fill=c, width=1.4)
-        cv.create_line(10, 8, 15, 11, fill=c, width=1.3)
+        cv.create_oval(9, 2, 13, 6, outline=c, width=1.6)
+        cv.create_line(11, 6, 9, 12, 6, 18, fill=c, width=1.7)
+        cv.create_line(9, 12, 14, 17, fill=c, width=1.7)
+        cv.create_line(10, 8, 15, 11, fill=c, width=1.6)
     elif icon_kind == "timeline":
         for yy in (5, 10, 15):
-            cv.create_line(3, yy, 17, yy, fill=c, width=1.5)
+            cv.create_line(3, yy, 17, yy, fill=c, width=1.8)
     elif icon_kind == "nav":
-        cv.create_rectangle(3, 4, 17, 16, outline=c, width=1.4)
-        cv.create_polygon(8, 7, 14, 10, 8, 13, outline=c, fill="")
+        cv.create_rectangle(3, 4, 17, 16, outline=c, width=1.7)
+        cv.create_polygon(8, 7, 14, 10, 8, 13, outline=c, fill=c)
     elif icon_kind == "grid":
         for gx in (4, 9, 14):
             for gy in (4, 9, 14):
                 cv.create_rectangle(gx, gy, gx + 2, gy + 2, outline=c, fill=c)
     elif icon_kind == "palette":
-        cv.create_oval(3, 4, 17, 16, outline=c, width=1.4)
+        cv.create_oval(3, 4, 17, 16, outline=c, width=1.7)
         cv.create_oval(6, 7, 8, 9, outline=c, fill=c)
         cv.create_oval(11, 6, 13, 8, outline=c, fill=c)
         cv.create_oval(12, 11, 14, 13, outline=c, fill=c)
     elif icon_kind == "broom":
-        cv.create_line(5, 15, 14, 5, fill=c, width=1.6)
-        cv.create_polygon(3, 13, 9, 17, 11, 13, 6, 10, outline=c, fill="")
+        cv.create_line(5, 15, 14, 5, fill=c, width=1.9)
+        cv.create_polygon(3, 13, 9, 17, 11, 13, 6, 10, outline=c, fill="", width=1.6)
     elif icon_kind == "folder":
-        cv.create_polygon(3, 5, 8, 5, 10, 7, 17, 7, 17, 16, 3, 16, outline=c, fill="")
+        cv.create_polygon(3, 5, 8, 5, 10, 7, 17, 7, 17, 16, 3, 16, outline=c, fill="", width=1.7)
     elif icon_kind == "magnet":
-        cv.create_arc(5, 4, 15, 15, start=0, extent=180, style="arc", outline=c, width=2.0)
-        cv.create_line(5, 9, 5, 16, fill=c, width=2.0)
-        cv.create_line(15, 9, 15, 16, fill=c, width=2.0)
+        cv.create_arc(5, 4, 15, 15, start=0, extent=180, style="arc", outline=c, width=2.2)
+        cv.create_line(5, 9, 5, 16, fill=c, width=2.2)
+        cv.create_line(15, 9, 15, 16, fill=c, width=2.2)
     elif icon_kind == "mask":
-        cv.create_rectangle(3, 4, 13, 14, outline=c, width=1.3)
-        cv.create_oval(7, 7, 17, 17, outline=c, width=1.3)
+        cv.create_rectangle(3, 4, 13, 14, outline=c, width=1.6)
+        cv.create_oval(7, 7, 17, 17, outline=c, width=1.6)
     elif icon_kind == "lightning":
-        cv.create_polygon(11, 2, 5, 11, 10, 11, 8, 18, 15, 9, 10, 9, outline=c, fill="")
+        cv.create_polygon(11, 2, 5, 11, 10, 11, 8, 18, 15, 9, 10, 9, outline=c, fill="", width=1.6)
     elif icon_kind == "feather":
-        cv.create_oval(5, 4, 15, 15, outline=c, dash=(2, 2), width=1.3)
-        cv.create_line(10, 2, 10, 18, fill=c, width=1.3)
-        cv.create_line(2, 10, 18, 10, fill=c, width=1.3)
+        cv.create_oval(5, 4, 15, 15, outline=c, dash=(2, 2), width=1.6)
+        cv.create_line(10, 2, 10, 18, fill=c, width=1.6)
+        cv.create_line(2, 10, 18, 10, fill=c, width=1.6)
     elif icon_kind == "bone":
-        cv.create_oval(3, 3, 7, 7, outline=c, width=1.3)
-        cv.create_oval(13, 13, 17, 17, outline=c, width=1.3)
-        cv.create_line(6, 6, 14, 14, fill=c, width=2.0)
+        cv.create_oval(3, 3, 7, 7, outline=c, width=1.6)
+        cv.create_oval(13, 13, 17, 17, outline=c, width=1.6)
+        cv.create_line(6, 6, 14, 14, fill=c, width=2.2)
     else:
-        cv.create_rectangle(4, 4, 16, 16, outline=c, width=1.3)
-        cv.create_oval(8, 8, 12, 12, outline=c)
+        cv.create_rectangle(4, 4, 16, 16, outline=c, width=1.6)
+        cv.create_oval(8, 8, 12, 12, outline=c, width=1.6)
 
 
 def _draw_ease_curve(cv: tk.Canvas, family: str, direction: str) -> None:
@@ -308,6 +538,13 @@ def _draw_ease_curve(cv: tk.Canvas, family: str, direction: str) -> None:
             y = t
         elif family == "Sine":
             y = 0.5 * (1 - math.cos(math.pi * t))
+        elif family == "Quad":
+            if direction == "In":
+                y = t * t
+            elif direction == "Out":
+                y = 1 - (1 - t) ** 2
+            else:
+                y = 2 * t * t if t < 0.5 else 1 - ((-2 * t + 2) ** 2) / 2
         elif family == "Cubic":
             if direction == "In":
                 y = t**3
@@ -366,6 +603,7 @@ def _draw_ease_curve(cv: tk.Canvas, family: str, direction: str) -> None:
     short_map = {
         "Linear": "T.T",
         "Sine": "sin",
+        "Quad": "ease",
         "Cubic": "cubic",
         "Circ": "circle",
         "Quint": "quint",
@@ -380,8 +618,8 @@ class ToolLMPhimClone(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("TOOL_LM_PHIM")
-        self.geometry("336x492+80+100")
-        self.minsize(336, 130)
+        self.geometry("496x586+80+70")
+        self.minsize(480, 140)
         self.configure(bg=BG_MAIN)
         self.attributes("-topmost", True)
 
@@ -432,49 +670,46 @@ class ToolLMPhimClone(tk.Tk):
         btn_launch.pack(side="right")
         btn_launch.bind("<Button-1>", lambda e: self._launch_anicraft())
 
-        # 12 Vertical-2-line Tabs Strip
-        self.tab_bar = tk.Frame(self, bg=BG_MAIN, height=42)
-        self.tab_bar.pack(fill="x", side="top", padx=6, pady=(6, 2))
-        self.tab_bar.pack_propagate(False)
+        # 12 Full-Name Tabs Grid (2 rows x 6 cols, clean & readable)
+        self.tab_bar = tk.Frame(self, bg=BG_MAIN)
+        self.tab_bar.pack(fill="x", side="top", padx=8, pady=(6, 4))
 
-        self.tab_specs = [
-            ("T\nI", "T\nI"),
-            ("N\nV", "NHÂN\nVẬT"),
-            ("Đ\nN", "ĐẦU\nNGƯỜI"),
-            ("C\nĐ", "CHIẾN\nĐẤU"),
-            ("C\nA", "GÓC\nMÁY"),
-            ("N\nS", "NỘI\nSUY"),
-            ("L\nE", "LAY\nER"),
-            ("T\nƯ", "TỐI\nƯU"),
-            ("T\nL", "THEO\nLÔ"),
-            ("H\nĐ", "HÀNH\nĐỘNG"),
-            ("P\nT", "PHÍM\nTẮT"),
-            ("Đ\nH", "ĐIỀU\nHƯỚNG"),
+        self.tab_names = [
+            "Tiện ích", "Nhân vật", "Đầu người", "Chiến đấu", "Góc máy", "Độ mượt",
+            "Layer", "Tối ưu", "Theo lô", "Hành động", "Phím tắt", "Điều hướng",
         ]
         self.tab_labels: list[tk.Label] = []
-        for idx, (short_lbl, _) in enumerate(self.tab_specs):
-            if idx > 0:
-                sep = tk.Frame(self.tab_bar, bg=BORDER_TAB_SEP, width=1)
-                sep.pack(side="left", fill="y", pady=4)
+        for idx, name in enumerate(self.tab_names):
+            r, c = divmod(idx, 6)
+            self.tab_bar.grid_columnconfigure(c, weight=1, uniform="tabs")
             lbl = tk.Label(
                 self.tab_bar,
-                text=short_lbl,
-                bg=BG_MAIN,
+                text=name,
+                bg=BG_BTN,
                 fg=TEXT_MAIN,
                 font=("Segoe UI", 8),
                 justify="center",
                 cursor="hand2",
-                padx=2,
+                pady=5,
+                highlightbackground=BORDER_TAB_SEP,
+                highlightthickness=1,
             )
-            lbl.pack(side="left", fill="both", expand=True)
+            lbl.grid(row=r, column=c, sticky="nsew", padx=2, pady=2)
             lbl.bind("<Button-1>", lambda e, i=idx: self.select_tab(i))
             self.tab_labels.append(lbl)
 
         tk.Frame(self, bg="#191919", height=2).pack(fill="x", padx=6, pady=(2, 6))
 
-        # Main Content Area
-        self.content = tk.Frame(self, bg=BG_MAIN)
-        self.content.pack(fill="both", expand=True, padx=10)
+        # Scrollable Main Content Area (supports extra buttons cleanly without clipping)
+        self.content_wrap = tk.Frame(self, bg=BG_MAIN)
+        self.content_wrap.pack(fill="both", expand=True, padx=10)
+        self.content_canvas = tk.Canvas(self.content_wrap, bg=BG_MAIN, highlightthickness=0, bd=0)
+        self.content_canvas.pack(side="left", fill="both", expand=True)
+        self.content = tk.Frame(self.content_canvas, bg=BG_MAIN)
+        self._content_win = self.content_canvas.create_window((0, 0), window=self.content, anchor="nw")
+        self.content.bind("<Configure>", lambda _e: self.content_canvas.configure(scrollregion=self.content_canvas.bbox("all")))
+        self.content_canvas.bind("<Configure>", lambda e: self.content_canvas.itemconfigure(self._content_win, width=e.width))
+        self.bind_all("<MouseWheel>", self._on_mousewheel)
 
         # Bottom Playback Control Strip
         self.bottom_wrap = tk.Frame(self, bg=BG_MAIN)
@@ -483,27 +718,30 @@ class ToolLMPhimClone(tk.Tk):
         self.ctrl_strip = tk.Frame(self.bottom_wrap, bg=BG_MAIN)
         self.ctrl_strip.pack(fill="x", pady=(2, 6))
 
-        self.btn_auto = self._make_small_ctrl(self.ctrl_strip, "Ⓐ", self._toggle_auto)
+        self.btn_auto = self._make_small_ctrl(self.ctrl_strip, "▶A", self._toggle_auto)
         self.btn_auto.pack(side="left", padx=(0, 6))
+        _attach_tooltip([self.btn_auto], "Tự chạy/dừng timeline từng frame ngay trên AniCraft")
 
         mid = tk.Frame(self.ctrl_strip, bg=BG_MAIN, highlightbackground=BORDER_BTN, highlightthickness=1)
         mid.pack(side="left", expand=True, fill="x")
-        for kind, fn in [
-            ("first", lambda: self._exec("timeline.first_frame")),
-            ("prev", lambda: self._exec("timeline.prev_frame")),
-            ("play", self._play_step_or_test),
-            ("next", lambda: self._exec("timeline.next_frame")),
-            ("last", lambda: self._exec("timeline.last_frame")),
+        for kind, tip, fn in [
+            ("first", "Về frame đầu tiên (Frame 1)", lambda: self._exec("timeline.first_frame")),
+            ("prev", "Lùi lại 1 frame", lambda: self._exec("timeline.prev_frame")),
+            ("play", "Chạy xem thử toàn bộ phim (Test Movie)", self._play_step_or_test),
+            ("next", "Tiến lên 1 frame", lambda: self._exec("timeline.next_frame")),
+            ("last", "Nhảy tới frame cuối cùng", lambda: self._exec("timeline.last_frame")),
         ]:
-            b = tk.Canvas(mid, width=28, height=24, bg=BG_BTN, highlightthickness=0, cursor="hand2")
+            b = tk.Canvas(mid, width=32, height=26, bg=BG_BTN, highlightthickness=0, cursor="hand2")
             b.pack(side="left", fill="both", expand=True)
             self._draw_transport_icon(b, kind)
             b.bind("<Button-1>", lambda e, f=fn: f())
             b.bind("<Enter>", lambda e, w=b: w.configure(bg=BG_BTN_HOVER))
             b.bind("<Leave>", lambda e, w=b: w.configure(bg=BG_BTN))
+            _attach_tooltip([b], tip)
 
         self.btn_collapse = self._make_small_ctrl(self.ctrl_strip, "«", self._toggle_collapse)
         self.btn_collapse.pack(side="right", padx=(6, 0))
+        _attach_tooltip([self.btn_collapse], "Thu gọn / mở rộng bảng công cụ")
 
         self.ctrl_sep = tk.Frame(self.bottom_wrap, bg="#cccccc", height=1)
         self.ctrl_sep.pack(fill="x", pady=(2, 4))
@@ -519,34 +757,29 @@ class ToolLMPhimClone(tk.Tk):
         lbl_guide.bind("<Button-1>", lambda e: self._show_guide())
 
     def _draw_transport_icon(self, cv: tk.Canvas, kind: str) -> None:
-        c = "#f0f0f0"
+        c = "#f8fafc"
         if kind == "first":
-            cv.create_arc(9, 6, 21, 18, start=30, extent=250, style="arc", outline=c, width=1.7)
-            cv.create_polygon(8, 12, 12, 8, 12, 15, fill=c, outline=c)
-            cv.create_line(7, 6, 7, 18, fill=c, width=1.6)
+            cv.create_line(11, 7, 11, 19, fill=c, width=2.2)
+            cv.create_polygon(13, 13, 21, 7, 21, 19, fill=c, outline=c)
         elif kind == "prev":
-            cv.create_arc(10, 6, 22, 18, start=20, extent=220, style="arc", outline=c, width=1.7)
-            cv.create_polygon(8, 11, 13, 8, 13, 14, fill=c, outline=c)
+            cv.create_polygon(11, 13, 20, 7, 20, 19, fill=c, outline=c)
         elif kind == "play":
-            cv.create_polygon(10, 6, 18, 12, 10, 18, outline=c, fill="", width=1.6)
-            cv.create_line(21, 6, 21, 18, fill=c, width=1.8)
+            cv.create_polygon(12, 6, 23, 13, 12, 20, fill="#38bdf8", outline="#38bdf8")
         elif kind == "next":
-            cv.create_arc(8, 6, 20, 18, start=-60, extent=220, style="arc", outline=c, width=1.7)
-            cv.create_polygon(22, 11, 17, 8, 17, 14, fill=c, outline=c)
+            cv.create_polygon(12, 7, 21, 13, 12, 19, fill=c, outline=c)
         elif kind == "last":
-            cv.create_arc(9, 6, 21, 18, start=-100, extent=250, style="arc", outline=c, width=1.7)
-            cv.create_polygon(22, 12, 18, 8, 18, 15, fill=c, outline=c)
-            cv.create_line(23, 6, 23, 18, fill=c, width=1.6)
+            cv.create_polygon(11, 7, 19, 13, 11, 19, fill=c, outline=c)
+            cv.create_line(21, 7, 21, 19, fill=c, width=2.2)
 
     def _make_small_ctrl(self, parent: tk.Widget, text: str, cmd) -> tk.Label:
         lbl = tk.Label(
             parent,
             text=text,
             bg=BG_BTN,
-            fg="#f0f0f0",
-            font=("Segoe UI", 11, "bold"),
+            fg="#f8fafc",
+            font=("Segoe UI", 10, "bold"),
             width=3,
-            pady=2,
+            pady=3,
             cursor="hand2",
             highlightbackground=BORDER_BTN,
             highlightthickness=1,
@@ -564,21 +797,33 @@ class ToolLMPhimClone(tk.Tk):
     def _toggle_collapse(self) -> None:
         self.collapsed = not self.collapsed
         if self.collapsed:
-            self.content.pack_forget()
-            self.geometry("336x130")
+            self.content_wrap.pack_forget()
+            self.geometry("496x150")
             self.btn_collapse.configure(text="»")
         else:
-            self.content.pack(fill="both", expand=True, padx=10, before=self.bottom_wrap)
-            self.geometry("336x492")
+            self.content_wrap.pack(fill="both", expand=True, padx=10, before=self.bottom_wrap)
+            self.geometry("496x586")
             self.btn_collapse.configure(text="«")
 
     def _toggle_auto(self) -> None:
         self.auto_play = not self.auto_play
-        self.btn_auto.configure(fg="#22c55e" if self.auto_play else "#f0f0f0")
-        self._set_status("AutoPlay: BẬT" if self.auto_play else "AutoPlay: TẮT")
+        self.btn_auto.configure(fg="#22c55e" if self.auto_play else "#f8fafc")
+        self._set_status("Tự chạy timeline: BẬT" if self.auto_play else "Tự chạy timeline: TẮT")
+        if self.auto_play:
+            self._auto_step_tick()
+
+    def _auto_step_tick(self) -> None:
+        if not self.auto_play:
+            return
+        ok, _ = self.bridge.run_cmd("timeline.next_frame", {})
+        if not ok:
+            self.auto_play = False
+            self.btn_auto.configure(fg="#f8fafc")
+            return
+        self.after(90, self._auto_step_tick)
 
     def _play_step_or_test(self) -> None:
-        self._exec("control.test_movie", {"frames": 60})
+        self._exec("control.test_movie", {})
 
     def _launch_anicraft(self) -> None:
         exe = _find_anicraft_exe()
@@ -745,6 +990,17 @@ class ToolLMPhimClone(tk.Tk):
                 self._exec("modify.remove_transform")
             elif mode == "talk":
                 self._macro_shake(0, 4, 0)
+            elif mode == "jump":
+                self._exec_seq("Nhảy bật", [
+                    ("timeline.insert_frame", {"count": 4, "advance": True}),
+                    ("timeline.insert_keyframe", {"advance": False}),
+                    ("element.translate", {"dx": stride * 0.4, "dy": -52}),
+                    ("timeline.insert_frame", {"count": 5, "advance": True}),
+                    ("timeline.insert_keyframe", {"advance": False}),
+                    ("element.translate", {"dx": stride * 0.4, "dy": 52}),
+                ])
+            elif mode == "fight":
+                self._macro_shake(18, -4, 0)
             else:
                 self._macro_walk_bob(cycles * 2, max(2, step_len - 2), stride * 0.5, 10 if mode == "run" else 7)
             return
@@ -827,6 +1083,66 @@ class ToolLMPhimClone(tk.Tk):
             pose_at(cur_f + 16, {"head": -5 * f_s, "l_uarm": 42 * f_s, "l_farm": 58 * f_s, "r_uarm": 8 * f_s, "r_farm": 36 * f_s}, dy=2)
             pose_at(cur_f + 24, {"head": 0, "l_uarm": 6 * f_s, "l_farm": 16 * f_s, "r_uarm": 10 * f_s, "r_farm": 28 * f_s}, easing="CubicOut")
             self._exec_seq("Đứng nói chuyện", seq)
+        elif mode == "jump":
+            need_end = cur_f + 22
+            if need_end >= total_f:
+                seq.append(("timeline.insert_frame", {"all_layers": True, "count": need_end - total_f + 1, "advance": False}))
+            pose_at(cur_f, {
+                "head": -8 * f_s, "l_thigh": 28 * f_s, "l_shin": -52 * f_s, "l_shoe": 16 * f_s,
+                "r_thigh": 22 * f_s, "r_shin": -46 * f_s, "r_shoe": 14 * f_s,
+                "l_uarm": -18 * f_s, "l_farm": 24 * f_s, "r_uarm": -14 * f_s, "r_farm": 26 * f_s,
+            }, dy=16, easing="CubicInOut")
+            pose_at(cur_f + 5, {
+                "head": 10 * f_s, "l_thigh": 46 * f_s, "l_shin": -68 * f_s, "l_shoe": 14 * f_s,
+                "r_thigh": 28 * f_s, "r_shin": -62 * f_s, "r_shoe": 10 * f_s,
+                "l_uarm": 56 * f_s, "l_farm": 20 * f_s, "r_uarm": 48 * f_s, "r_farm": 32 * f_s,
+            }, dx=travel_sign * stride * 0.45, dy=-112, easing="CubicOut")
+            pose_at(cur_f + 10, {
+                "head": 4 * f_s, "l_thigh": 38 * f_s, "l_shin": -64 * f_s, "l_shoe": 8 * f_s,
+                "r_thigh": 32 * f_s, "r_shin": -58 * f_s, "r_shoe": 6 * f_s,
+                "l_uarm": 40 * f_s, "l_farm": 26 * f_s, "r_uarm": 34 * f_s, "r_farm": 30 * f_s,
+            }, dx=travel_sign * stride * 0.35, dy=-22)
+            pose_at(cur_f + 16, {
+                "head": -6 * f_s, "l_thigh": 24 * f_s, "l_shin": -46 * f_s, "l_shoe": 14 * f_s,
+                "r_thigh": 14 * f_s, "r_shin": -40 * f_s, "r_shoe": 12 * f_s,
+                "l_uarm": -10 * f_s, "l_farm": 22 * f_s, "r_uarm": -8 * f_s, "r_farm": 24 * f_s,
+            }, dx=travel_sign * stride * 0.25, dy=126, easing="CubicIn")
+            pose_at(cur_f + 22, {
+                "head": 0, "l_thigh": 2 * f_s, "l_shin": -2 * f_s, "l_shoe": 0,
+                "r_thigh": -2 * f_s, "r_shin": -2 * f_s, "r_shoe": 0,
+                "l_uarm": 4 * f_s, "l_farm": 14 * f_s, "r_uarm": 8 * f_s, "r_farm": 20 * f_s,
+            }, dy=-8, easing="CubicOut")
+            self._exec_seq("Nhảy bật trên xương", seq)
+        elif mode == "fight":
+            need_end = cur_f + 25
+            if need_end >= total_f:
+                seq.append(("timeline.insert_frame", {"all_layers": True, "count": need_end - total_f + 1, "advance": False}))
+            pose_at(cur_f, {
+                "head": -5 * f_s, "l_thigh": 20 * f_s, "l_shin": -24 * f_s, "l_shoe": 8 * f_s,
+                "r_thigh": -18 * f_s, "r_shin": -22 * f_s, "r_shoe": -6 * f_s,
+                "l_uarm": 36 * f_s, "l_farm": 32 * f_s, "r_uarm": 20 * f_s, "r_farm": 74 * f_s,
+            }, dy=6, easing="CubicOut")
+            pose_at(cur_f + 5, {
+                "head": -8 * f_s, "l_thigh": 26 * f_s, "l_shin": -20 * f_s, "l_shoe": 6 * f_s,
+                "r_thigh": -24 * f_s, "r_shin": -14 * f_s, "r_shoe": -8 * f_s,
+                "l_uarm": 58 * f_s, "l_farm": 10 * f_s, "r_uarm": -10 * f_s, "r_farm": 72 * f_s,
+            }, dx=travel_sign * stride, dy=-4, easing="CubicOut")
+            pose_at(cur_f + 10, {
+                "head": -4 * f_s, "l_thigh": 14 * f_s, "l_shin": -16 * f_s, "l_shoe": 4 * f_s,
+                "r_thigh": -14 * f_s, "r_shin": -22 * f_s, "r_shoe": -6 * f_s,
+                "l_uarm": -12 * f_s, "l_farm": 24 * f_s, "r_uarm": 68 * f_s, "r_farm": 14 * f_s,
+            }, dx=travel_sign * stride * 0.85, dy=2, easing="CubicOut")
+            pose_at(cur_f + 16, {
+                "head": 8 * f_s, "l_thigh": 50 * f_s, "l_shin": 8 * f_s, "l_shoe": 14 * f_s,
+                "r_thigh": -14 * f_s, "r_shin": -12 * f_s, "r_shoe": 0,
+                "l_uarm": 38 * f_s, "l_farm": 28 * f_s, "r_uarm": -8 * f_s, "r_farm": 82 * f_s,
+            }, dx=travel_sign * stride * 0.75, dy=-16, easing="CubicOut")
+            pose_at(cur_f + 25, {
+                "head": 0, "l_thigh": 4 * f_s, "l_shin": -4 * f_s, "l_shoe": 0,
+                "r_thigh": -4 * f_s, "r_shin": -4 * f_s, "r_shoe": 0,
+                "l_uarm": 8 * f_s, "l_farm": 18 * f_s, "r_uarm": 12 * f_s, "r_farm": 32 * f_s,
+            }, dy=12, easing="CubicOut")
+            self._exec_seq("Đánh đấm trên xương", seq)
 
     def _macro_head_bone(self, angles: tuple[float, ...], step: int = 3) -> None:
         """Rotate neck/head bone across keyframes when rigged, else fallback to whole-element macro."""
@@ -846,15 +1162,77 @@ class ToolLMPhimClone(tk.Tk):
         else:
             self._macro_shake(0, 0, max(abs(a) for a in angles) or 8)
 
+    def _on_mousewheel(self, event) -> None:
+        if hasattr(self, "content_canvas") and self.content.winfo_reqheight() > self.content_canvas.winfo_height():
+            self.content_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+
+    def _macro_squash_stretch(self) -> None:
+        """[ZX] Squash & Stretch elastic bounce macro (Bat nay)."""
+        self._exec_seq("Bật nảy", [
+            ("timeline.insert_keyframe", {"advance": False}),
+            ("element.set_transform", {"sx": 1.24, "sy": 0.78}),
+            ("timeline.insert_frame", {"count": 4, "advance": True}),
+            ("timeline.insert_keyframe", {"advance": False}),
+            ("element.set_transform", {"sx": 0.84, "sy": 1.22}),
+            ("timeline.prev_frame", {}),
+            ("timeline.create_tween", {"easing": "CubicOut"}),
+            ("timeline.next_frame", {}),
+            ("timeline.insert_frame", {"count": 5, "advance": True}),
+            ("timeline.insert_keyframe", {"advance": False}),
+            ("element.set_transform", {"sx": 1.0, "sy": 1.0}),
+            ("timeline.prev_frame", {}),
+            ("timeline.create_tween", {"easing": "ElasticOut"}),
+        ])
+
+    def _macro_flash_teleport(self) -> None:
+        """[ZX] Tốc biến / Instant dash flash."""
+        self._exec_seq("Tốc biến", [
+            ("element.set_alpha", {"alpha": 0.25}),
+            ("timeline.insert_frame", {"count": 2, "advance": True}),
+            ("timeline.insert_keyframe", {"advance": False}),
+            ("element.translate", {"dx": 220, "dy": 0}),
+            ("element.set_alpha", {"alpha": 1.0}),
+        ])
+
+    def _macro_afterimage(self) -> None:
+        """[ZX] Tàn ảnh tốc độ (trail ghosts)."""
+        self._exec_seq("Tàn ảnh", [
+            ("edit.duplicate", {"dx": -26, "dy": 0}),
+            ("element.set_alpha", {"alpha": 0.5}),
+            ("edit.duplicate", {"dx": -26, "dy": 0}),
+            ("element.set_alpha", {"alpha": 0.25}),
+        ])
+
+    def _macro_windmill_cam(self) -> None:
+        """[ZX] Chong chóng / Camera spin tween."""
+        self._exec_seq("Chong chóng", [
+            ("camera.add", {}),
+            ("timeline.insert_frame", {"count": 12, "advance": True}),
+            ("timeline.insert_keyframe", {"advance": False}),
+            ("camera.set", {"rotate_by": 180}),
+            ("timeline.prev_frame", {}),
+            ("timeline.create_tween", {"easing": "CubicInOut"}),
+        ])
+
     def _prompt_rename_layer(self) -> None:
         name = simpledialog.askstring("Đổi tên layer", "Nhập tên layer mới:", parent=self)
         if name:
             self._exec("layer.rename", {"name": name})
 
-    def _prompt_insert_frames(self) -> None:
+    def _prompt_insert_frames(self, all_layers: bool = False) -> None:
         cnt = simpledialog.askinteger("Thêm khung hình", "Số frame muốn chèn:", initialvalue=12, minvalue=1, maxvalue=500, parent=self)
         if cnt:
-            self._exec("timeline.insert_frame", {"count": cnt, "advance": True})
+            self._exec("timeline.insert_frame", {"all_layers": all_layers, "count": cnt, "advance": not all_layers})
+
+    def _prompt_remove_frames(self) -> None:
+        cnt = simpledialog.askinteger("Xóa khung hình", "Số frame muốn xóa (mọi layer):", initialvalue=5, minvalue=1, maxvalue=500, parent=self)
+        if cnt:
+            self._exec("timeline.remove_frame", {"all_layers": True, "count": cnt})
+
+    def _prompt_resize_span(self) -> None:
+        cnt = simpledialog.askinteger("Đổi dài KF", "Độ dài frame mới cho đoạn keyframe:", initialvalue=24, minvalue=1, maxvalue=1000, parent=self)
+        if cnt:
+            self._exec("timeline.resize_span", {"frames": cnt})
 
     def _show_guide(self) -> None:
         messagebox.showinfo(
@@ -892,16 +1270,17 @@ class ToolLMPhimClone(tk.Tk):
             w.bind("<Enter>", on_enter)
             w.bind("<Leave>", on_leave)
             w.bind("<Button-1>", on_click)
+        if label in BUTTON_TIPS:
+            _attach_tooltip([box, ic, lbl], BUTTON_TIPS[label])
         return box
 
     def select_tab(self, idx: int) -> None:
         self.active_tab = idx
         for i, lbl in enumerate(self.tab_labels):
-            short_lbl, active_lbl = self.tab_specs[i]
             if i == idx:
-                lbl.configure(text=active_lbl, bg=TAB_ACTIVE_BG, fg=TEXT_ACTIVE, font=("Segoe UI", 7, "bold"))
+                lbl.configure(bg=TAB_ACTIVE_BG, fg=TEXT_ACTIVE, font=("Segoe UI", 8, "bold"))
             else:
-                lbl.configure(text=short_lbl, bg=BG_MAIN, fg=TEXT_MAIN, font=("Segoe UI", 8))
+                lbl.configure(bg=BG_BTN, fg=TEXT_MAIN, font=("Segoe UI", 8, "normal"))
         if idx == 11:
             self.ctrl_strip.pack_forget()
         elif not self.ctrl_strip.winfo_manager():
@@ -923,6 +1302,8 @@ class ToolLMPhimClone(tk.Tk):
     def _render_tab_content(self, idx: int) -> None:
         for w in self.content.winfo_children():
             w.destroy()
+        if hasattr(self, "content_canvas"):
+            self.content_canvas.yview_moveto(0)
 
         if idx == 0:  # T I (Tien Ich)
             self._render_grid_buttons([
@@ -947,10 +1328,14 @@ class ToolLMPhimClone(tk.Tk):
                 ("Biến mất", "char", lambda: self._macro_fade(False)),
                 ("Sốc-lớp", "char", lambda: self._macro_shake(10, 4)),
                 ("Sốc-symbol", "char", lambda: self._macro_shake(6, 0, 8)),
-                ("Phím rung", "char", lambda: self._macro_shake(4, 3)),
+                ("Bật nảy", "char", self._macro_squash_stretch),
+                ("Tốc biến", "lightning", self._macro_flash_teleport),
                 ("Lao tới", "char", lambda: self._exec_seq("Lao tới", [("timeline.insert_frame", {"count": 6, "advance": True}), ("timeline.insert_keyframe", {}), ("element.translate", {"dx": 140, "dy": 0}), ("timeline.prev_frame", {}), ("timeline.create_tween", {"easing": "QuintOut"})])),
+                ("Tàn ảnh", "dup_group", self._macro_afterimage),
                 ("Hồn lìa xác", "char", lambda: self._exec_seq("Hồn lìa xác", [("edit.duplicate", {"dx": 30, "dy": -40}), ("element.set_alpha", {"alpha": 0.45})])),
                 ("Biến hình", "char", lambda: self._exec("timeline.create_shape_tween")),
+                ("Bóng đen", "palette", lambda: self._exec("element.set_color_effect", {"style": "brightness", "brightness": -100})),
+                ("Gỡ bóng đen", "palette", lambda: self._exec("element.set_color_effect", {"style": "none"})),
                 ("Phím che", "mask", lambda: self._exec("layer.set_mask", {"mask": True})),
                 ("Lướt nhanh", "char", lambda: self._exec("timeline.create_tween", {"easing": "CubicOut"})),
                 ("Hóa đá", "char", lambda: self._exec("filter.preset_apply", {"name": "Greyscale"})),
@@ -959,15 +1344,18 @@ class ToolLMPhimClone(tk.Tk):
         elif idx == 2:  # DAU NGUOI
             self._render_grid_buttons([
                 ("Lắc đầu", "head", lambda: self._macro_head_bone((0, -10, 10, -8, 0), 3)),
-                ("Tôm lắc đầu", "head", lambda: self._macro_head_bone((0, -15, 15, -12, 12, 0), 2)),
+                ("Lắc đầu nhanh", "head", lambda: self._macro_head_bone((0, -15, 15, -12, 12, 0), 2)),
                 ("Gật đầu", "head", lambda: self._macro_head_bone((0, -12, 4, -10, 0), 4)),
-                ("Lắc đầu 2", "head", lambda: self._macro_head_bone((0, -7, 7, 0), 3)),
+                ("Vẩy đầu", "head", lambda: self._macro_head_bone((0, -24, 22, -16, 10, 0), 2)),
                 ("Ngẩng đầu", "head", lambda: self._macro_head_bone((0, 14), 5)),
                 ("Cúi đầu", "head", lambda: self._macro_head_bone((0, -14), 5)),
-                ("Phím sốc", "head", lambda: self._macro_shake(8, 5, 0)),
-                ("Xoay đầu", "head", lambda: self._exec("modify.rotate_cw")),
+                ("Lắc đầu 2", "head", lambda: self._macro_head_bone((0, -7, 7, 0), 3)),
                 ("Lắc đầu 3", "head", lambda: self._macro_head_bone((0, -18, 18, 0), 3)),
+                ("Phím sốc", "head", lambda: self._macro_shake(8, 5, 0)),
                 ("Tức giận", "head", lambda: self._exec_seq("Tức giận", [("element.set_color_effect", {"style": "tint", "tint": "#ff3b30", "tint_amount": 35})])),
+                ("Xoay đầu", "head", lambda: self._exec("modify.rotate_cw")),
+                ("Xoay ngược", "head", lambda: self._exec("modify.rotate_ccw")),
+                ("Đầu đa năng", "dup_group", lambda: self._exec("modify.convert_to_symbol", {"kind": "graphic"})),
                 ("Ráp đầu v.n", "bone", lambda: self._exec("bone.solve", {})),
                 ("Lắp đầu", "bone", lambda: self._exec("layer.set_parent", {"keep": True})),
                 ("Tách đầu", "head", lambda: self._exec("layer.remove_parent", {"keep": True})),
@@ -980,68 +1368,102 @@ class ToolLMPhimClone(tk.Tk):
                 ("Phát sáng", "feather", lambda: self._exec("filter.preset_apply", {"name": "Neon Glow"})),
                 ("Nền lặp", "timeline", lambda: self._exec("timeline.insert_frame", {"count": 24})),
                 ("M.rộng nền", "grid", lambda: self._exec("align.match_size", {"to_stage": True})),
-                ("Bay vòng", "fx", lambda: self._macro_walk_bob(2, 5, 45, 22)),
+                ("Phân thân", "dup_group", lambda: self._exec_seq("Phân thân", [("edit.duplicate", {"dx": -90, "dy": 0}), ("edit.duplicate", {"dx": 180, "dy": 0})])),
                 ("Vạn kiếm", "fx", lambda: self._exec("edit.duplicate", {"dx": 28, "dy": -12})),
+                ("Bay vòng", "fx", lambda: self._macro_walk_bob(2, 5, 45, 22)),
+                ("Lơ lửng", "fx", lambda: self._macro_walk_bob(2, 8, 0, 12)),
                 ("Phím vỡ", "fx", lambda: self._exec("modify.break_apart")),
                 ("Phím nổ", "lightning", lambda: self._macro_shake(14, 14, 0)),
                 ("Bóng mờ", "walk", lambda: self._exec("filter.preset_apply", {"name": "Soft Focus"})),
-                ("Lơ lửng", "fx", lambda: self._macro_walk_bob(2, 8, 0, 12)),
+                ("Năng lượng", "lightning", lambda: self._exec("element.set_blend", {"mode": "add"})),
+                ("Mờ viền", "feather", lambda: self._exec("modify.soften_fill_edges", {"distance": 8, "steps": 4})),
+                ("Lụa vật lý", "bone", lambda: self._exec_seq("Lụa vật lý", [("bone.enable_springs", {"enabled": True}), ("bone.set_spring", {"strength": 55, "damping": 28})])),
             ])
         elif idx == 4:  # GOC MAY (Camera)
             self._render_grid_buttons([
                 ("Xoay CAM", "cam", lambda: self._exec_seq("Xoay CAM", [("camera.add", {}), ("camera.set", {"rotate_by": 8})])),
                 ("Rung CAM", "cam", self._macro_cam_shake),
                 ("Xoay cam 2", "cam", lambda: self._exec_seq("Xoay cam 2", [("camera.add", {}), ("camera.set", {"rotate_by": -8})])),
-                ("Xoay vòng", "cam", lambda: self._exec_seq("Xoay vòng", [("camera.add", {}), ("camera.set", {"rotate_by": 25})])),
+                ("Chong chóng", "cam", self._macro_windmill_cam),
                 ("Camera phụ", "cam", lambda: self._exec_seq("Camera phụ", [("camera.add", {}), ("camera.set", {"zoom": 135})])),
-                ("Chia MH", "cam", lambda: self._exec("view.grid_show")),
+                ("Thu phóng", "cam", lambda: self._exec_seq("Thu phóng", [("camera.add", {}), ("timeline.insert_frame", {"count": 6, "advance": True}), ("timeline.insert_keyframe", {"advance": False}), ("camera.set", {"zoom": 145}), ("timeline.prev_frame", {}), ("timeline.create_tween", {"easing": "CubicOut"})])),
+                ("Chia MH", "grid", lambda: self._exec("view.grid_show")),
                 ("Phím lấy nét", "cam", lambda: self._exec_seq("Lấy nét", [("camera.add", {}), ("camera.set", {"zoom_by": 1.2})])),
                 ("Nền đen ĐT", "cam", lambda: self._exec("doc.set_stage", {"background": "#12141c"})),
+                ("Nền trắng", "cam", lambda: self._exec("doc.set_stage", {"background": "#ffffff"})),
                 ("Độ sâu lớp", "timeline", lambda: self._exec("layer.set_depth", {"depth": 120})),
                 ("Ch.cảnh", "cam", lambda: self._exec_seq("Ch.cảnh", [("camera.add", {}), ("camera.set", {"brightness": -60})])),
                 ("Reset CAM", "cam", lambda: self._exec("camera.set", {"reset": True})),
                 ("Gỡ bộ lọc", "fx", lambda: self._exec("filter.remove", {})),
             ])
-        elif idx == 5:  # NOI SUY (3 cols x 6 rows easing curves)
+        elif idx == 5:  # DO MUOT (3 cols x 7 rows easing curves)
             hdr = tk.Frame(self.content, bg=BG_MAIN)
-            hdr.pack(fill="x", pady=(2, 6))
-            for title in ("Vào", "Vào-Ra", "Ra"):
-                tk.Label(hdr, text=title, bg=BG_MAIN, fg=TEXT_MAIN, font=("Segoe UI", 10)).pack(side="left", expand=True)
+            hdr.pack(fill="x", pady=(2, 4))
+            for title in ("Chậm đầu", "Mượt 2 đầu", "Chậm cuối"):
+                tk.Label(hdr, text=title, bg=BG_MAIN, fg=TEXT_MAIN, font=("Segoe UI", 9, "bold")).pack(side="left", expand=True)
 
             rows = [
                 (("Linear", "In", "Linear"), ("Sine", "InOut", "SineInOut"), ("Linear", "Out", "Linear")),
+                (("Quad", "In", "QuadIn"), ("Quad", "InOut", "QuadInOut"), ("Quad", "Out", "QuadOut")),
                 (("Cubic", "In", "CubicIn"), ("Cubic", "InOut", "CubicInOut"), ("Cubic", "Out", "CubicOut")),
                 (("Circ", "In", "CircIn"), ("Circ", "InOut", "CircInOut"), ("Circ", "Out", "CircOut")),
                 (("Quint", "In", "QuintIn"), ("Quint", "InOut", "QuintInOut"), ("Quint", "Out", "QuintOut")),
                 (("Back", "In", "BackIn"), ("Back", "InOut", "BackInOut"), ("Back", "Out", "BackOut")),
                 (("Bounce", "In", "BounceIn"), ("Bounce", "InOut", "BounceInOut"), ("Bounce", "Out", "BounceOut")),
             ]
+            curve_desc = {
+                "Linear": "Chạy đều tốc độ từ đầu đến cuối",
+                "SineInOut": "Vào chậm - ra chậm tự nhiên (khuyên dùng cho đi bộ/nói)",
+                "QuadIn": "Khởi đầu chậm nhẹ rồi nhanh dần",
+                "QuadInOut": "Êm nhẹ cả hai đầu",
+                "QuadOut": "Khởi đầu nhanh rồi dừng lại êm nhẹ",
+                "CubicIn": "Tăng tốc rõ rệt từ chậm sang nhanh",
+                "CubicInOut": "Mượt rõ hai đầu (rất hay dùng cho camera/di chuyển)",
+                "CubicOut": "Lao ra nhanh rồi hãm mượt (hay dùng cho đấm/đá/dừng)",
+                "CircIn": "Chậm lâu lúc đầu rồi vọt mạnh",
+                "CircInOut": "Tăng giảm tốc độ gắt ở giữa",
+                "CircOut": "Phóng cực nhanh rồi phanh êm",
+                "QuintIn": "Rất chậm lúc đầu rồi bứt tốc cực mạnh",
+                "QuintInOut": "Bứt tốc mạnh ở giữa đoạn chuyển động",
+                "QuintOut": "Vọt cực nhanh lúc đầu rồi hãm rất dài",
+                "BackIn": "Lấy đà giật lùi một chút trước khi lao tới",
+                "BackInOut": "Lấy đà giật lùi cả đầu vào và đầu ra",
+                "BackOut": "Chạy hơi lố quá đích rồi giật nhẹ về chuẩn",
+                "BounceIn": "Nhấp nảy lúc bắt đầu",
+                "BounceInOut": "Nảy bóng ở cả 2 đầu",
+                "BounceOut": "Rơi xuống bật nảy như quả bóng chạm đất",
+            }
             for r in rows:
                 rf = tk.Frame(self.content, bg=BG_MAIN)
-                rf.pack(fill="x", pady=4)
+                rf.pack(fill="x", pady=3)
                 for fam, dr, preset_name in r:
-                    c = tk.Canvas(rf, width=82, height=32, bg=BG_BTN, highlightbackground=BORDER_BTN, highlightthickness=1, cursor="hand2")
+                    c = tk.Canvas(rf, width=82, height=30, bg=BG_BTN, highlightbackground=BORDER_BTN, highlightthickness=1, cursor="hand2")
                     c.pack(side="left", expand=True, padx=3)
                     _draw_ease_curve(c, fam, dr)
                     c.bind("<Enter>", lambda e, w=c: w.configure(bg=BG_BTN_HOVER))
                     c.bind("<Leave>", lambda e, w=c: w.configure(bg=BG_BTN))
                     c.bind("<Button-1>", lambda e, pn=preset_name: self._exec("timeline.set_easing", {"easing": pn}))
+                    _attach_tooltip([c], f"{preset_name}: {curve_desc.get(preset_name, '')}")
         elif idx == 6:  # LAYER
             self._render_grid_buttons([
                 ("Copy KF", "copy_kf", lambda: self._exec("timeline.copy_frames")),
                 ("Dán KF", "paste_place", lambda: self._exec("timeline.paste_frames")),
                 ("Tách âm", "sound", lambda: self._exec("sound.analyse", {"what": "visemes"})),
                 ("Tự động nói", "head", lambda: self._exec("sound.lip_sync", {})),
+                ("Đơn khung", "timeline", lambda: self._exec("element.set_loop", {"loop": "single_frame"})),
+                ("Lặp mãi", "swap", lambda: self._exec("element.set_loop", {"loop": "loop"})),
+                ("Chạy 1 lần", "nav", lambda: self._exec("element.set_loop", {"loop": "play_once"})),
+                ("Về đầu", "timeline", lambda: self._exec("timeline.first_frame")),
                 ("Trong suốt", "fx", lambda: self._exec("element.set_alpha", {"alpha": 0.5})),
                 ("Mờ C.động", "walk", lambda: self._exec("filter.preset_apply", {"name": "Soft Focus"})),
                 ("Độc thoại", "cam", lambda: self._exec("layer.toggle_outline")),
-                ("Gỡ đ.thoại", "cam", lambda: self._exec("layer.toggle_visible")),
+                ("Ẩn/Hiện lớp", "cam", lambda: self._exec("layer.toggle_visible")),
                 ("Phím bóng", "fx", lambda: self._exec("filter.preset_apply", {"name": "Hard Shadow"})),
                 ("Gỡ bóng", "fx", lambda: self._exec("filter.remove", {})),
-                ("Làm mờ", "fx", lambda: self._exec("filter.preset_apply", {"name": "Soft Focus"})),
+                ("Khóa lớp", "mask", lambda: self._exec("layer.toggle_lock")),
                 ("Hòa Màu", "fx", lambda: self._exec("element.set_blend", {"mode": "multiply"})),
                 ("Xếp sole", "timeline", lambda: self._exec("timeline.move_spans", {"from": 0, "by": 2})),
-                ("Sắp xếp KF", "timeline", lambda: self._exec("timeline.insert_keyframe", {"advance": True})),
+                ("Chốt cột KF", "timeline", lambda: self._exec("timeline.insert_keyframe", {"advance": False})),
             ])
         elif idx == 7:  # TOI UU
             self._render_grid_buttons([
@@ -1057,8 +1479,12 @@ class ToolLMPhimClone(tk.Tk):
                 ("Đàn hồi", "walk", lambda: self._exec("timeline.set_easing", {"easing": "ElasticOut"})),
                 ("Bit->Vector", "cut", lambda: self._exec("modify.trace_bitmap")),
                 ("Vẽ viền", "feather", lambda: self._exec("filter.preset_apply", {"name": "Outline"})),
+                ("Phân lớp ĐT", "timeline", lambda: self._exec("modify.distribute_to_layers")),
+                ("Nét->Mảng", "cut", lambda: self._exec("modify.lines_to_fills")),
                 ("Tách group", "dup_group", lambda: self._exec("modify.ungroup")),
                 ("Nén h.ứng", "dup_group", lambda: self._exec("modify.group")),
+                ("Dọn Thư Viện", "broom", lambda: self._exec("library.delete_unused")),
+                ("Đẩy lên đầu", "align_v", lambda: self._exec("arrange.bring_to_front")),
             ])
         elif idx == 8:  # THEO LO
             self._render_grid_buttons([
@@ -1067,13 +1493,15 @@ class ToolLMPhimClone(tk.Tk):
                 ("Thư mục...", "folder", lambda: self._exec("layer.new_folder")),
                 ("Tạo layer", "timeline", lambda: self._exec("layer.new")),
                 ("Thêm KF...", "timeline", lambda: self._exec("timeline.insert_keyframe", {"advance": True})),
-                ("Thêm theo số", "timeline", self._prompt_insert_frames),
+                ("Thêm theo số", "timeline", lambda: self._prompt_insert_frames(False)),
+                ("Bù N frame", "timeline", lambda: self._prompt_insert_frames(True)),
+                ("Xóa N frame", "cut", self._prompt_remove_frames),
                 ("Xóa KF...", "cut", lambda: self._exec("timeline.clear_keyframe")),
                 ("Clean", "broom", lambda: self._exec("timeline.remove_tween")),
                 ("Group->Symbol", "dup_group", lambda: self._exec("modify.convert_to_symbol", {"kind": "graphic"})),
                 ("Copy ĐT...", "copy_dt", lambda: self._exec("edit.copy")),
                 ("Clip->Graphic", "swap", lambda: self._exec("symbol.set_kind", {"kind": "graphic"})),
-                ("Đổi dài KF", "timeline", lambda: self._exec("timeline.resize_span", {"frames": 24})),
+                ("Đổi dài KF", "timeline", self._prompt_resize_span),
             ])
         elif idx == 9:  # HANH DONG
             self._render_grid_buttons([
@@ -1085,6 +1513,8 @@ class ToolLMPhimClone(tk.Tk):
                 ("Đi bộ-dài", "walk", lambda: self._macro_bone_motion("walk", cycles=2, step_len=7, stride=50)),
                 ("Chạy-ngắn", "walk", lambda: self._macro_bone_motion("run", cycles=1, step_len=5, stride=74)),
                 ("Chạy-dài", "walk", lambda: self._macro_bone_motion("run", cycles=2, step_len=5, stride=78)),
+                ("Nhảy bật", "walk", lambda: self._macro_bone_motion("jump", cycles=1, step_len=5, stride=72)),
+                ("Đánh đấm", "lightning", lambda: self._macro_bone_motion("fight", cycles=1, step_len=5, stride=24)),
                 ("Đứng nói", "head", lambda: self._macro_bone_motion("talk")),
                 ("Dáng chuẩn", "bone", lambda: self._macro_bone_motion("reset")),
             ])
@@ -1111,10 +1541,10 @@ class ToolLMPhimClone(tk.Tk):
                     btn.pack(side="left", fill="x", expand=True, padx=(0, 4) if c == 0 else (4, 0))
                     btn.bind("<Button-1>", lambda e, s=slot: self._handle_shortcut(s))
                     btn.bind("<Button-3>", lambda e, s=slot: self._edit_shortcut(s))
-        elif idx == 11:  # DIEU HUONG
+        elif idx == 11:  # DIEU HUONG (Chi giu nut co tac dung that trong AniCraft)
             subbar = tk.Frame(self.content, bg=BG_MAIN)
             subbar.pack(fill="x", pady=(2, 8))
-            for si, stitle in enumerate(("Điều hướng", "Nâng cao", "Bộ lọc", "Cá nhân")):
+            for si, stitle in enumerate(("Công cụ & Xương", "Xuất & Lưu", "Bộ lọc nhanh")):
                 lbl = tk.Label(
                     subbar,
                     text=stitle,
@@ -1122,7 +1552,7 @@ class ToolLMPhimClone(tk.Tk):
                     fg=TEXT_ACTIVE if si == self.nav_subtab else TEXT_DIM,
                     font=("Segoe UI", 8, "bold" if si == self.nav_subtab else "normal"),
                     padx=5,
-                    pady=3,
+                    pady=4,
                     cursor="hand2",
                 )
                 lbl.pack(side="left", expand=True, fill="x")
@@ -1130,22 +1560,20 @@ class ToolLMPhimClone(tk.Tk):
 
             sub_sets = {
                 0: [
-                    ("Khóa học", "nav", self._show_guide),
-                    ("Lồng tiếng", "sound", lambda: self._exec("sound.lip_sync", {})),
-                    ("Phần mềm", "nav", self._launch_anicraft),
-                    ("Tài nguyên", "folder", lambda: os.startfile(str(BASE_DIR))),
-                    ("Tạo mẫu tay", "bone", lambda: self._exec("file.new_sample", {"which": "arm"})),
                     ("Mở NV Rigged", "char", lambda: self._exec("file.open", {"path": str(BASE_DIR / "NhanVatDoiSong12_Rigged.anicraft")})),
+                    ("Tạo mẫu tay", "bone", lambda: self._exec("file.new_sample", {"which": "arm"})),
                     ("Gắn xương", "bone", lambda: self._exec("bone.solve", {})),
-                    ("FAQ", "nav", self._show_guide),
+                    ("Lồng tiếng", "sound", lambda: self._exec("sound.lip_sync", {})),
+                    ("Mở Khớp IK", "bone", lambda: self._exec("bone.enable_springs", {"enabled": True})),
+                    ("Khóa Góc ±45°", "bone", lambda: self._exec("bone.set_limits", {"constrain": True, "min": -45, "max": 45})),
                 ],
                 1: [
-                    ("Mở Khớp IK", "bone", lambda: self._exec("bone.enable_springs", {"enabled": True})),
-                    ("Khóa Góc", "bone", lambda: self._exec("bone.set_limits", {"constrain": True, "min": -45, "max": 45})),
-                    ("Gắn Cha/Con", "dup_group", lambda: self._exec("layer.set_parent", {"keep": True})),
                     ("Test Phim", "nav", self._play_step_or_test),
+                    ("Lưu File", "copy_dt", lambda: self._exec("file.save", {})),
                     ("Xuất MP4", "cam", lambda: self._exec("file.export_video", {"path": str(BASE_DIR / "export_out.mp4"), "confirm": True})),
                     ("Xuất GIF", "copy_kf", lambda: self._exec("file.export_gif", {"path": str(BASE_DIR / "export_out.gif"), "confirm": True})),
+                    ("Xuất PNG", "copy_kf", lambda: self._exec("file.export_png", {"path": str(BASE_DIR / "export_out.png"), "confirm": True})),
+                    ("Hoàn Tác", "swap", lambda: self._exec("edit.undo", {})),
                 ],
                 2: [
                     ("Đổ Bóng Mềm", "feather", lambda: self._exec("filter.preset_apply", {"name": "Soft Shadow"})),
@@ -1154,12 +1582,6 @@ class ToolLMPhimClone(tk.Tk):
                     ("Đen Trắng", "palette", lambda: self._exec("filter.preset_apply", {"name": "Greyscale"})),
                     ("Vẽ Viền Ngoài", "mask", lambda: self._exec("filter.preset_apply", {"name": "Outline"})),
                     ("Xóa Bộ Lọc", "broom", lambda: self._exec("filter.remove", {})),
-                ],
-                3: [
-                    ("Mở Thư Mục", "folder", lambda: os.startfile(str(BASE_DIR))),
-                    ("Lưu File", "copy_dt", lambda: self._exec("file.save", {})),
-                    ("Xuất PNG", "copy_kf", lambda: self._exec("file.export_png", {"path": str(BASE_DIR / "frame_out.png"), "confirm": True})),
-                    ("Hoàn Tác", "swap", lambda: self._exec("edit.undo", {})),
                 ],
             }
             nav_btns = sub_sets.get(self.nav_subtab, sub_sets[0])

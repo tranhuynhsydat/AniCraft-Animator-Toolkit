@@ -1,30 +1,49 @@
-# AniCraft + TOOL_LM_PHIM v8.8++ (Portable + Native WASM Bone Actions)
+# AniCraft-Animator-Toolkit (`TOOL_LM_PHIM` + Native WASM Plugin)
 
-Gói công cụ dựng phim 2D hoàn chỉnh trên **AniCraft**, giữ nguyên phong cách **12 tab `TOOL_LM_PHIM v8.8++`** kèm **Plugin `.wasm` chạy trực tiếp trong AniCraft** (`Auto Walk / Run / Talk (Bones)`).
+Bộ công cụ dựng phim hoạt hình 2D mã nguồn mở cho **AniCraft**, thiết kế bảng **12 tab tiếng Việt rõ chữ (`TOOL_LM_PHIM v8.8++`)** kèm **Plugin WebAssembly (`.wasm`)** chạy trực tiếp bên trong AniCraft.
+
+---
 
 ## Thành phần chính
 
-- **`AniCraft_MovieTool.py`**: Bảng công cụ 12 tab (`T I`, `NHÂN VẬT`, `ĐẦU NGƯỜI`, `CHIẾN ĐẤU`, `GÓC MÁY`, `NỘI SUY`, `LAYER`, `TỐI ƯU`, `THEO LÔ`, `HÀNH ĐỘNG`, `PHÍM TẮT`, `ĐIỀU HƯỚNG`) kết nối live với AniCraft qua `--control 9878`.
-  - Các nút **`Đi bộ-ngắn`**, **`Đi bộ-dài`**, **`Chạy-ngắn`**, **`Chạy-dài`**, **`Đứng nói`**, **`Dáng chuẩn`** (tab `HÀNH ĐỘNG`) và **`Gật đầu`**, **`Lắc đầu`**, **`Ngẩng đầu`**, **`Cúi đầu`** (tab `ĐẦU NGƯỜI`) tự động nhận diện bộ xương (`bone.info`) để tạo keyframe khớp xương thực tế (hoặc fallback sang di chuyển nguyên khối nếu chỉ chọn Shape/Graphic thường).
-- **`plugins/auto_bone_motion.wasm`** (mã nguồn tại `plugin_src/auto_bone_motion.zig`): Plugin WebAssembly chuẩn AniCraft ABI v1 — cài thẳng vào menu **`Commands › Plug-ins`** của AniCraft để chạy độc lập không cần Python.
-- **`NhanVatDoiSong12_Rigged.anicraft`**: Nhân vật mẫu đã tách khớp, gắn xương đầy đủ `BoXuong_NV12`, có 5 biểu cảm vector (`BieuCam` trong `NV_Dau`) và hoạt họa 60 frame đi đứng + nói chuyện mẫu.
-- **`rig_nv12_demo.py`**: Script tái tạo lại toàn bộ quy trình rig & diễn hoạt nhân vật từ file `.fla` gốc bằng `anicraft-cli.exe`.
-- **`update_anicraft.ps1` / `CapNhat_AniCraft.bat`**: Tự động tải / cập nhật bản AniCraft Portable mới nhất (`storytold/anicraft`, có kiểm tra SHA256, giữ nguyên thư mục `data/`).
+- **`AniCraft_MovieTool.py`**: Bảng công cụ nổi 12 tab (lưới 2 hàng x 6 cột tên tiếng Việt đầy đủ, tự động ghim trên cửa sổ AniCraft qua `--control 9878`, hỗ trợ **Tooltip tiếng Việt** khi rê chuột lên từng nút):
+  - **`Tiện ích`**, **`Nhân vật`** (`Xuất hiện`, `Biến mất`, `Bật nảy`, `Tốc biến`, `Tàn ảnh`, `Bóng đen` / `Gỡ bóng đen`, `Lao tới`...), **`Đầu người`** (`Gật đầu`, `Lắc đầu`, `Lắc đầu nhanh`, `Vẩy đầu`, `Ngẩng đầu`, `Cúi đầu`, `Đầu đa năng`...).
+  - **`Chiến đấu`** (`Phân thân`, `Vạn kiếm`, `Bay vòng`, `Lơ lửng`, `Năng lượng`, `Mờ viền`, `Lụa vật lý`...), **`Góc máy`** (`Xoay CAM`, `Rung CAM`, `Chong chóng`, `Thu phóng`, `Độ sâu lớp`...), **`Độ mượt`** (21 đường cong Easing trực quan kèm giải thích).
+  - **`Layer`** (`Tách âm`, `Tự động nói`, `Đơn khung`, `Lặp mãi`, `Chạy 1 lần`, `Ẩn/Hiện lớp`, `Khóa lớp`, `Xếp sole`...), **`Tối ưu`** (`Phân lớp ĐT`, `Nét->Mảng`, `Dọn Thư Viện`...), **`Theo lô`** (`Bù N frame`, `Xóa N frame`, `Đổi dài KF`, `Clean`...).
+  - **`Hành động`**: **`Đi bộ-ngắn`**, **`Đi bộ-dài`**, **`Chạy-ngắn`**, **`Chạy-dài`**, **`Nhảy bật`**, **`Đánh đấm`**, **`Đứng nói`**, **`Dáng chuẩn`** — tự nhận diện bộ xương (`bone.info`) để tạo keyframe khớp xương (hoặc fallback biến đổi nguyên khối nếu chưa gắn xương).
+  - **`Phím tắt`** (14 ô gắn lệnh nhanh tùy biến bằng chuột phải), **`Điều hướng`** (3 nhóm thực dụng: `Công cụ & Xương`, `Xuất & Lưu`, `Bộ lọc nhanh`).
+  - **Thanh điều khiển dưới cùng**: **`▶A`** (tự chạy timeline từng frame trên AniCraft), **`|◀`** / **`◀`** / **`▶`** (`Test Movie`) / **`▶`** / **`▶|`** và **`«`** (thu gọn bảng).
+- **`plugins/auto_bone_motion.wasm`** (mã nguồn Zig tại `plugin_src/auto_bone_motion.zig`, `v1.1.0`): Plugin AniCraft ABI v1 — hiện dưới tên **`AniCraft-Animator-Toolkit`** trong menu **`Commands`** của AniCraft để chạy độc lập không cần Python (hỗ trợ `walk`, `run`, `jump`, `fight`, `talk`, `reset`).
+- **`NhanVatDoiSong12_Rigged.anicraft`** (kèm bản xem trước `NhanVatDoiSong12_WalkTalk.gif` / `.mp4`): Nhân vật mẫu (`Scene 1`, bộ xương `BoXuong_NV12`, 5 biểu cảm `BieuCam` trong `NV_Dau`) minh họa chuỗi **120 frame**: Đi bộ -> Chạy -> Nhảy bật -> Đấm & Đá cao -> Cười nói.
+- **`rig_nv12_demo.py`**: Script minh họa quy trình tách bộ phận, gắn xương, tạo biểu cảm và dựng hoạt họa từ file `.fla` bằng `anicraft-cli.exe` (`python rig_nv12_demo.py <duong_dan_file.fla>`).
+- **`CaiDat_va_Mo.bat`**, **`Mo_AniCraft_Tool.bat`**, **`scripts/find_python.bat`**, **`update_anicraft.ps1`**, **`CapNhat_AniCraft.bat`**: Bộ cài & khởi chạy Portable cho mọi máy Windows (tự tải `storytold/anicraft` kèm kiểm tra `SHA256SUMS.txt`, tự lọc bỏ file stub `WindowsApps`, kiểm tra `tkinter` và hỗ trợ cài Python qua `winget`).
 
-## Hướng dẫn cài đặt & sử dụng
+---
 
-1. Tải về hoặc giải nén vào một thư mục (ví dụ `D:\AniCraft`).
+## Hướng dẫn cài đặt & sử dụng (Windows)
+
+1. Tải về hoặc `git clone` repository này vào một thư mục bất kỳ (ví dụ `C:\Tools\AniCraft` hoặc `D:\AniCraft`).
 2. Chạy **`CaiDat_va_Mo.bat`**:
    - Tự tải `AniCraft` Portable mới nhất vào `app\` (nếu chưa có).
-   - Tự chép `plugins\auto_bone_motion.wasm` vào thư mục plugin của AniCraft.
-   - Kiểm tra Python (hỗ trợ cài qua `winget` nếu máy trống) và tạo shortcut ngoài Desktop (`Tao_Shortcut_Desktop.bat`).
-3. Những lần sau chỉ cần bấm shortcut **`TOOL_LM_PHIM (AniCraft)`** trên Desktop (hoặc `Mo_AniCraft_Tool.bat`).
+   - Tự cài `plugins\auto_bone_motion.wasm` vào AniCraft.
+   - Tự tìm Python có `tkinter` (cài tự động qua `winget` nếu máy chưa có) và tạo 2 shortcut ngoài Desktop: **`AniCraft`** & **`TOOL_LM_PHIM (AniCraft)`**.
+3. **Cách mở để dùng:**
+   - **Dùng bảng 12 tab + AniCraft Live:** Bấm shortcut **`TOOL_LM_PHIM (AniCraft)`** trên Desktop (hoặc chạy **`Mo_AniCraft_Tool.bat`**).
+   - **Dùng plugin `.wasm` trực tiếp trong AniCraft:** Mở AniCraft -> mở 1 file bất kỳ -> vào menu **`Commands` › `AniCraft-Animator-Toolkit`** *(nếu chưa thấy, chọn **`Commands` › `Reload Plug-ins`** hoặc **`Install Plug-in...`** trỏ tới `plugins\auto_bone_motion.wasm`)*.
 
-## Quy tắc đặt tên khớp xương để Auto Đi/Chạy nhận diện mọi nhân vật
+---
 
-Tool tự nhận diện linh hoạt tên xương (tiếng Việt không dấu hoặc tiếng Anh):
+## Quy tắc đặt tên khớp xương để tự nhận diện mọi nhân vật
+
+Tool tự chuẩn hóa tên xương (bỏ dấu, hỗ trợ cả tiếng Việt lẫn tiếng Anh):
 - Đầu/cổ: `Co_Dau`, `Head`, `Neck`
 - Đùi: `Dui_Trai` / `Dui_Phai` (`Thigh_L` / `Thigh_R`)
 - Ống chân: `OngChan_Trai` / `OngChan_Phai` (`Shin_L` / `Shin_R`)
 - Giày/bàn chân: `Giay_Trai` / `Giay_Phai` (`Foot_L` / `Foot_R`)
 - Bắp tay / Cẳng tay / Bàn tay: `BapTay_Trai/Phai`, `CangTay_Trai/Phai`, `BanTay_Trai/Phai` (`UpperArm_L/R`, `Forearm_L/R`, `Hand_L/R`)
+
+---
+
+## Giấy phép
+
+Phát hành theo giấy phép [MIT](LICENSE).

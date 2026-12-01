@@ -29,16 +29,19 @@ if exist "%~dp0plugins\*.wasm" (
     echo       Da cai xong plugins\*.wasm!
 )
 
-echo [3/4] Kiem tra Python ^(de mo bang TOOL_LM_PHIM 12 tab^)...
-where pythonw >nul 2>&1
+echo [3/4] Kiem tra Python + tkinter ^(de mo bang TOOL_LM_PHIM 12 tab^)...
+call "%~dp0scripts\find_python.bat"
 if errorlevel 1 (
-    where python >nul 2>&1
+    echo       Chua co Python hop le ^(hoac thieu tkinter^). Dang thu cai Python 3.12 qua winget...
+    where winget >nul 2>&1
     if errorlevel 1 (
-        echo       Chua co Python. Thu cai Python 3.12 qua winget...
+        echo [!] May khong co winget. Hay cai Python 3.12+ tu python.org ^(nho tich "Add python.exe to PATH" va "tcl/tk"^).
+    ) else (
         winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
+        call "%~dp0scripts\find_python.bat"
     )
 ) else (
-    echo       Python OK.
+    echo       Python OK: %PY_EXE%
 )
 
 echo [4/4] Tao shortcut Desktop va khoi chay AniCraft...

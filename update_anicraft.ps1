@@ -100,7 +100,7 @@ if ((-not $Force) -and ($localVer -eq $remoteVer)) {
 # 4. Also update cloned GitHub repo if git is available
 if ((Test-Path (Join-Path $RepoDir ".git")) -and (Get-Command git -ErrorAction SilentlyContinue)) {
     Write-Host ""
-    Write-Host "Dang cap nhat source repo (D:\AniCraft\repo)..."
+    Write-Host "Dang cap nhat source repo ($RepoDir)..."
     git -C $RepoDir pull --ff-only 2>&1 | Out-String | Write-Host
 }
 
